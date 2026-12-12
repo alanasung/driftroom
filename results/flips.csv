@@ -1,6 +1,6 @@
 group,name,level,pairs,pass_here,pass_full,false_pass,false_fail,false_pass_rate,ci_low,ci_high,programs_flipped
 full minus one,"without small accurate time steps",full-fine,540,82,82,2,2,0.0244,0.0000,0.0909,2
-full minus one,"without the robot turns",full-turning,540,232,82,152,2,0.6552,0.4510,0.8515,17
+full minus one,"without turning",full-turning,540,232,82,152,2,0.6552,0.4510,0.8515,17
 full minus one,"without walls",full-walls,540,100,82,18,0,0.1800,0.0000,0.4500,2
 full minus one,"without fan limits",full-limits,540,100,82,18,0,0.1800,0.0000,0.4500,2
 full minus one,"without thrust lag",full-lag,540,93,82,11,0,0.1183,0.0000,0.3231,3
@@ -8,7 +8,7 @@ full minus one,"without drag, airflow, cooling fan",full-air,540,100,82,20,2,0.2
 full minus one,"without delayed readings",full-delay,540,100,82,18,0,0.1800,0.0244,0.4318,4
 full minus one,"without noisy readings",ideal+fine+turning+walls+limits+lag+air+delay,540,84,82,5,3,0.0595,0.0000,0.1923,3
 ideal plus one,"ideal with small accurate time steps",ideal+fine,540,365,82,283,0,0.7753,0.6306,0.9054,31
-ideal plus one,"ideal with the robot turns",ideal+turning,540,191,82,109,0,0.5707,0.3441,0.7925,12
+ideal plus one,"ideal with turning",ideal+turning,540,191,82,109,0,0.5707,0.3441,0.7925,12
 ideal plus one,"ideal with walls",ideal+walls,540,365,82,283,0,0.7753,0.6306,0.9054,31
 ideal plus one,"ideal with fan limits",ideal+limits,540,365,82,283,0,0.7753,0.6306,0.9054,31
 ideal plus one,"ideal with thrust lag",ideal+lag,540,349,82,275,8,0.7880,0.6427,0.9144,32

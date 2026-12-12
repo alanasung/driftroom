@@ -1,0 +1,136 @@
+$ driftroom run Misspelled.java
+NOT FLOWN: there is a problem in the program.
+
+  Line 5 of Misspelled.java:
+    Vec3 v = me.velosity();
+  What happened: Java does not know what "velosity" is.
+  Try this:      Did you mean "velocity"? Capital letters matter.
+
+$ driftroom run PlusOnVectors.java
+NOT FLOWN: there is a problem in the program.
+
+  Line 5 of PlusOnVectors.java:
+    me.push(me.toGoal() - me.velocity());
+  What happened: Java cannot use + - * / on a Vec3.
+  Try this:      Use a.plus(b), a.minus(b) or a.times(2.0).
+
+$ driftroom run MissingBracket.java
+NOT FLOWN: there is a problem in the program.
+
+  Line 8 of MissingBracket.java:
+    }
+  What happened: The file ended while Java was still waiting for a closing }
+                 bracket.
+  Try this:      Count your { and } brackets: every { needs its own }.
+
+$ driftroom run WaitsForever.java
+NOT FLOWN: there is a problem in the program.
+
+  Line 5 of WaitsForever.java:
+    while (me.toGoal().length() > 0.1) {
+  What happened: loop() started but never finished. It was still running this line
+                 when we stopped it.
+  Try this:      The robot cannot move while loop() is running, so waiting inside it
+                 waits forever. Use if instead of while: loop() is called again 5
+                 times a second.
+
+$ driftroom run NoValueYet.java
+NOT FLOWN: there is a problem in the program.
+
+  Line 6 of NoValueYet.java:
+    double far = target.minus(me.position()).length();
+  What happened: "target" is empty (null) on this line, so there is nothing to use.
+  Try this:      Give target a value before this line runs.
+
+$ driftroom run OneTooMany.java
+NOT FLOWN: there is a problem in the program.
+
+  Line 8 of OneTooMany.java:
+    sum += gains[i];
+  What happened: You asked for item 3, but there are only 3. Counting starts at 0,
+                 so the last one is item 2.
+  Try this:      In a loop, use i < length, not i <= length.
+
+$ driftroom run ZeroDirection.java
+NOT FLOWN: there is a problem in the program.
+
+  Line 7 of ZeroDirection.java:
+    me.push(moved.direction().times(0.2));
+  What happened: The x part of your push is not a number (Java calls it NaN), so the
+                 robot cannot use it.
+  Try this:      This usually comes from dividing by zero, or the square root of a
+                 negative number. Check the value before you use it.
+
+$ driftroom run NeverForgets.java
+STOPPED after 15.8 seconds: there is a problem in the program.
+
+  Line 7 of NeverForgets.java:
+    for (int i = 0; i < 100; i++) history.add(new double[1000]);
+  What happened: Your program filled up all the memory it is allowed.
+  Try this:      Look for a list or a text that grows every time loop() runs and
+                 never gets shorter.
+
+$ driftroom run Sleeps.java
+NOT FLOWN: there is a problem in the program.
+
+  What happened: Your program uses java.lang.Thread, which is switched off here.
+  Try this:      You do not need to wait: loop() is already called 5 times a second.
+                 To do something later, check me.time().
+
+$ driftroom run WrongFrame.java
+NOT YET: held 0 of 2 points in 15.4 seconds.
+
+  What happened: Your push was aimed using the room's directions, but the fans turn
+                 with the robot. Once the robot had turned, it pushed the wrong way.
+  Try this:      Wrap your push like this: me.push(me.toRobotFrame(yourPush));
+
+  What happened: The robot hit a wall at 0.38 metres per second. Anything over 0.10
+                 ends the run.
+  Try this:      Fly more slowly, or start braking sooner. If the robot was swinging
+                 back and forth, use smaller numbers: the readings are slightly old,
+                 so strong corrections overshoot.
+
+$ driftroom run DegreesGain.java
+NOT YET: held 0 of 2 points in 150.0 seconds.
+
+  What happened: Your turn command was far stronger than the fans can manage for
+                 100% of the flight. Turning and pushing share the same fans, so
+                 there was little left to push with.
+  Try this:      aimError() and spin() are in radians, not degrees. A full circle is
+                 about 6.28 radians. If you changed them to degrees, change them
+                 back, or use a much smaller number to multiply by.
+
+$ driftroom run NoBrakes.java
+NOT YET: held 0 of 2 points in 150.0 seconds.
+
+  What happened: You were still moving at 0.08 metres per second at your closest to
+                 the point, so you flew past it.
+  Try this:      There is no friction here, so the robot keeps moving after the push
+                 stops. Push backwards before you arrive: take away velocity() times
+                 a number from your push.
+
+$ driftroom run HoldBothPoints.java
+PASSED: held both points in 64.4 seconds.
+
+$ driftroom run NewRandom.java --twice
+NOT YET: held 0 of 2 points in 68.8 seconds.
+
+  What happened: Your program hardly pushed. Only the moving air carried the robot.
+  Try this:      Call me.push(...) every time loop() runs: the push lasts until the
+                 next call, not forever. Forwards, the fans can give up to about 0.8
+                 newtons.
+
+  What happened: The robot hit a wall at 0.12 metres per second. Anything over 0.10
+                 ends the run.
+  Try this:      Fly more slowly, or start braking sooner. If the robot was swinging
+                 back and forth, use smaller numbers: the readings are slightly old,
+                 so strong corrections overshoot.
+
+  What happened: We ran your program twice with exactly the same readings, and it
+                 gave different commands.
+  Try this:      Something in it is random. To keep random numbers but get the same
+                 ones every time, write new Random(42).
+
+  What happened: Your program uses random numbers, so it may fly differently each
+                 time.
+  Try this:      To get the same ones every time, write new Random(42).

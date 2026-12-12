@@ -11,4 +11,4 @@ cd "$(dirname "$0")/.."
     done
     echo "\$ driftroom run NewRandom.java --twice"
     build/driftroom run tests/programs/NewRandom.java --twice
-} | sed -e 's/ *$//' -e 's, *// HERE,,' > results/messages.txt
+} | sed -e 's/ *$//' -e 's, *// \(OR \)*HERE,,' > results/messages.txt

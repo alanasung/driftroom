@@ -28,7 +28,7 @@ public final class Report {
     static final Map<String, String> FEATURES = new LinkedHashMap<>();
     static {
         FEATURES.put("fine", "small accurate time steps");
-        FEATURES.put("turning", "the robot turns");
+        FEATURES.put("turning", "turning");
         FEATURES.put("walls", "walls");
         FEATURES.put("limits", "fan limits");
         FEATURES.put("lag", "thrust lag");
@@ -139,6 +139,16 @@ public final class Report {
         replace("settings", md.toString());
         replace("validation", validation(results));
         replace("limits", limits(results));
+        String said = Files.readString(results.resolve("messages.txt"));
+        List<String> shown = new ArrayList<>();
+        for (String program : List.of("WaitsForever", "Misspelled", "ZeroDirection", "WrongFrame")) {
+            int from = said.indexOf("$ driftroom run " + program + ".java");
+            int to = said.indexOf("\n\n$ ", from);
+            if (from < 0 || to < 0) throw new IOException("no message for " + program);
+            shown.add(said.substring(from, to));
+        }
+        replace("messages", "```\n" + String.join("\n\n", shown) + "\n```\n");
+        replace("class", "```\n" + Files.readString(results.resolve("class_demo.txt")) + "```\n");
         System.out.printf("%d runs, %d programs, %d starts%n", index.size(), programs.size(), seeds.size());
     }
 
@@ -269,13 +279,24 @@ public final class Report {
           .bg{fill:#ffffff}.ink{fill:#191919}.soft{fill:#666666}.mark{fill:#257de0}.grid{stroke:#e4e4e4}.err{stroke:#191919}
           text{font:13px system-ui,-apple-system,"Segoe UI",sans-serif}.title{font-size:16px;font-weight:600}.small{font-size:12px}
           @media (prefers-color-scheme:dark){.bg{fill:#191919}.ink{fill:#efefef}.soft{fill:#9c9c9c}.mark{fill:#338ced}.grid{stroke:#383838}.err{stroke:#efefef}}
-        </style>
         """;
     static final String[] BLUES = {"#cce3fd", "#b6d5f8", "#9dc8f7", "#84b9f3", "#6aabf1", "#519ced", "#338ced", "#257de0",
         "#2370cd", "#1b64be", "#1757ac", "#0f4a96", "#0e3d7e"};
 
+    /** Zero should fade into the background, so the scale runs the other way on a dark page. */
+    static String ramp() {
+        StringBuilder light = new StringBuilder();
+        StringBuilder dark = new StringBuilder("  @media (prefers-color-scheme:dark){");
+        int n = BLUES.length;
+        for (int i = 0; i < n; i++) {
+            light.append(String.format(".s%d{fill:%s}.t%d{fill:%s}", i, BLUES[i], i, i >= 6 ? "#ffffff" : "#191919"));
+            dark.append(String.format(".s%d{fill:%s}.t%d{fill:%s}", i, BLUES[n - 1 - i], i, n - 1 - i >= 6 ? "#ffffff" : "#191919"));
+        }
+        return "  " + light + "\n" + dark + "}\n";
+    }
+
     static String open(int w, int h, String label) {
-        return String.format("<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 %d %d\" width=\"%d\" height=\"%d\" role=\"img\" aria-label=\"%s\">%n%s<rect class=\"bg\" width=\"%d\" height=\"%d\"/>%n", w, h, w, h, label, STYLE, w, h);
+        return String.format("<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 %d %d\" width=\"%d\" height=\"%d\" role=\"img\" aria-label=\"%s\">%n%s<rect class=\"bg\" width=\"%d\" height=\"%d\"/>%n", w, h, w, h, label, STYLE + ramp() + "</style>", w, h);
     }
 
     static String text(double x, double y, String cls, String anchor, String s) {
@@ -283,9 +304,9 @@ public final class Report {
     }
 
     static String heatmap(List<String> ladder) {
-        int left = 130;
+        int left = 116;
         int top = 96;
-        int cw = 74;
+        int cw = 68;
         int ch = 34;
         String[] names = {"ideal", "+ small", "+ turning", "+ walls", "+ fan", "+ thrust", "+ air", "+ delay", "+ noise"};
         String[] second = {"", "steps", "", "", "limits", "lag", "", "", "= full"};
@@ -303,10 +324,10 @@ public final class Report {
                 int runs = count(KINDS[i], ladder.get(j), r -> true);
                 double share = (double) pass / runs;
                 int step = (int) Math.round(share * (BLUES.length - 1));
-                s.append(String.format(Locale.ROOT, "<g><title>%s at %s: %d of %d pass</title><rect x=\"%d\" y=\"%d\" width=\"%d\" height=\"%d\" rx=\"3\" fill=\"%s\"/>",
-                        KINDS[i], ladder.get(j), pass, runs, left + j * cw + 1, top + i * ch + 1, cw - 2, ch - 2, BLUES[step]));
-                s.append(String.format(Locale.ROOT, "<text x=\"%.1f\" y=\"%.1f\" text-anchor=\"middle\" fill=\"%s\">%.0f</text></g>%n",
-                        left + (j + 0.5) * cw, top + (i + 0.5) * ch + 4.5, step >= 6 ? "#ffffff" : "#191919", 100 * share));
+                s.append(String.format(Locale.ROOT, "<g><title>%s at %s: %d of %d pass</title><rect x=\"%d\" y=\"%d\" width=\"%d\" height=\"%d\" rx=\"3\" class=\"s%d\"/>",
+                        KINDS[i], ladder.get(j), pass, runs, left + j * cw + 1, top + i * ch + 1, cw - 2, ch - 2, step));
+                s.append(String.format(Locale.ROOT, "<text x=\"%.1f\" y=\"%.1f\" text-anchor=\"middle\" class=\"t%d\">%.0f</text></g>%n",
+                        left + (j + 0.5) * cw, top + (i + 0.5) * ch + 4.5, step, 100 * share));
             }
         }
         s.append(text(16, top + 9 * ch + 28, "small soft", "start", "The top four kinds are sound or at least reasonable designs. The other five contain a planted mistake."));

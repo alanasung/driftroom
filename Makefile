@@ -64,7 +64,11 @@ study: build/driftroom validate
 	java -cp build/java study/Jobs.java build/study $(SEEDS) build/java study/grid.csv 101
 	$(call RUN2,build/study/jobs.tsv,build/study.db)
 	sqlite3 -header -csv build/study.db "$(EXPORT)" | tr -d '\r"' > results/study_runs.csv
-	$(MAKE) diagnosis-check report demo
+	@# One hash over every run's final state, to compare whole studies between machines.
+	sqlite3 build/study.db "SELECT seat, level, settings, seed, state_hash FROM run WHERE class = 'study' \
+	    ORDER BY 1, 2, 3, 4" | shasum -a 256 | cut -d' ' -f1 > results/study_digest.txt
+	$(MAKE) diagnosis-check demo
+	$(MAKE) report
 
 # One start per program, and only the levels: checks the machinery, not the conclusions.
 study-quick: build/driftroom

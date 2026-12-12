@@ -3,16 +3,17 @@ balanced,hit_wall,18
 balanced,never_settled,10
 by the clock,drifted_off,1
 by the clock,never_arrived,59
-degrees gain,never_arrived,30
-degrees gain,turn_too_strong,30
-degrees limit,never_settled,60
+degrees gain,turn_too_strong,60
+degrees limit,never_faced,60
 no brakes,drifted_off,15
 no brakes,never_arrived,5
 no brakes,never_settled,2
 no brakes,no_brakes,38
-on-off,never_settled,36
+on-off,never_faced,2
+on-off,never_settled,34
 on-off,no_brakes,4
 own speed,hit_wall,18
-own speed,never_settled,12
+own speed,never_faced,1
+own speed,never_settled,11
 spring only,no_brakes,60
 wrong frame,wrong_frame,60

@@ -3,8 +3,9 @@
   .bg{fill:#ffffff}.ink{fill:#191919}.soft{fill:#666666}.mark{fill:#257de0}.grid{stroke:#e4e4e4}.err{stroke:#191919}
   text{font:13px system-ui,-apple-system,"Segoe UI",sans-serif}.title{font-size:16px;font-weight:600}.small{font-size:12px}
   @media (prefers-color-scheme:dark){.bg{fill:#191919}.ink{fill:#efefef}.soft{fill:#9c9c9c}.mark{fill:#338ced}.grid{stroke:#383838}.err{stroke:#efefef}}
-</style>
-<rect class="bg" width="740" height="416"/>
+  .s0{fill:#cce3fd}.t0{fill:#191919}.s1{fill:#b6d5f8}.t1{fill:#191919}.s2{fill:#9dc8f7}.t2{fill:#191919}.s3{fill:#84b9f3}.t3{fill:#191919}.s4{fill:#6aabf1}.t4{fill:#191919}.s5{fill:#519ced}.t5{fill:#191919}.s6{fill:#338ced}.t6{fill:#ffffff}.s7{fill:#257de0}.t7{fill:#ffffff}.s8{fill:#2370cd}.t8{fill:#ffffff}.s9{fill:#1b64be}.t9{fill:#ffffff}.s10{fill:#1757ac}.t10{fill:#ffffff}.s11{fill:#0f4a96}.t11{fill:#ffffff}.s12{fill:#0e3d7e}.t12{fill:#ffffff}
+  @media (prefers-color-scheme:dark){.s0{fill:#0e3d7e}.t0{fill:#ffffff}.s1{fill:#0f4a96}.t1{fill:#ffffff}.s2{fill:#1757ac}.t2{fill:#ffffff}.s3{fill:#1b64be}.t3{fill:#ffffff}.s4{fill:#2370cd}.t4{fill:#ffffff}.s5{fill:#257de0}.t5{fill:#ffffff}.s6{fill:#338ced}.t6{fill:#ffffff}.s7{fill:#519ced}.t7{fill:#191919}.s8{fill:#6aabf1}.t8{fill:#191919}.s9{fill:#84b9f3}.t9{fill:#191919}.s10{fill:#9dc8f7}.t10{fill:#191919}.s11{fill:#b6d5f8}.t11{fill:#191919}.s12{fill:#cce3fd}.t12{fill:#191919}}
+</style><rect class="bg" width="740" height="416"/>
 <text x="16.0" y="26.0" class="title ink" text-anchor="start">What each simplification hides</text>
 <text x="16.0" y="46.0" class="small soft" text-anchor="start">Of the runs that pass with one feature left out, the percent that fail in the full simulator.</text>
 <text x="16.0" y="62.0" class="small soft" text-anchor="start">Lines: 95 % interval from resampling programs.</text>
@@ -21,8 +22,8 @@
 <text x="190.0" y="105.0" class="ink" text-anchor="end">no small accurate time steps</text>
 <g><title>without small accurate time steps: 2 of 82 passes are false</title><path class="mark" d="M200 93.0 h7.4 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 h-7.4 z"/><line class="err" stroke-width="1.5" x1="200.0" x2="242.4" y1="101.0" y2="101.0"/></g>
 <text x="250.4" y="105.0" class="small ink" text-anchor="start">2 of 82</text>
-<text x="190.0" y="139.0" class="ink" text-anchor="end">no the robot turns</text>
-<g><title>without the robot turns: 152 of 232 passes are false</title><path class="mark" d="M200 127.0 h301.7 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 h-301.7 z"/><line class="err" stroke-width="1.5" x1="410.5" x2="597.4" y1="135.0" y2="135.0"/></g>
+<text x="190.0" y="139.0" class="ink" text-anchor="end">no turning</text>
+<g><title>without turning: 152 of 232 passes are false</title><path class="mark" d="M200 127.0 h301.7 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 h-301.7 z"/><line class="err" stroke-width="1.5" x1="410.5" x2="597.4" y1="135.0" y2="135.0"/></g>
 <text x="605.4" y="139.0" class="small ink" text-anchor="start">152 of 232</text>
 <text x="190.0" y="173.0" class="ink" text-anchor="end">no walls</text>
 <g><title>without walls: 18 of 100 passes are false</title><path class="mark" d="M200 161.0 h80.0 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 h-80.0 z"/><line class="err" stroke-width="1.5" x1="200.0" x2="410.0" y1="169.0" y2="169.0"/></g>

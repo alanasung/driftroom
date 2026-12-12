@@ -12,7 +12,22 @@ project is not connected with NASA, Zero Robotics or MIT, and it uses none of th
 
 ## The answer
 
-@@ANSWER@@
+**Leaving out turning. Nothing else comes close.** Of 232 runs that passed in a simulator where the robot only slides and never
+turns, 152 failed in the full one. Nearly all came from two mistakes that such a simulator cannot show: pushing in the room's directions
+instead of the robot's, and mixing up degrees and radians. Those students would see a pass every time.
+
+**The other shortcuts move the boundary, not the lesson.** Leaving out fan limits, thrust lag, delay, noise, air or walls changed
+the verdict for 2 to 4 programs out of 54 each. Those programs were near an edge already:
+
+- Too strong: numbers so large that the robot swings wider and wider. An ideal simulator accepts them, because its readings are never late and its
+  fans never run out. Lag, delay, fan limits and walls each expose some of them.
+- Too gentle: the weakest controller pushes with 0.096 N for each metre of error. The cooling fan pushes steadily with 0.017 N, so the
+  robot settles 18 cm off target, outside the 10 cm allowed. Only the air model exposes that.
+
+**Small accurate time steps hardly mattered.** Euler steps of 20 ms gave the same verdict as RK4 at 4 ms in all but 4 of 540 runs. If time is short,
+spend it on rotation and not on the integrator.
+
+**The simplest simulator is wrong most of the time it says yes:** 283 of its 365 passes fail at full. It was never wrong the other way.
 
 ![Percent of runs that pass, by kind of program and simulator level](results/pass_by_level.svg)
 
@@ -23,7 +38,7 @@ project is not connected with NASA, Zero Robotics or MIT, and it uses none of th
 | Simplification | Passes there | of which fail at full | Share (95 % interval) | Fails there, passes at full | Programs affected |
 |---|---:|---:|---:|---:|---:|
 | without small accurate time steps | 82 | 2 | 2 % (0 to 9) | 2 | 2 of 54 |
-| without the robot turns | 232 | 152 | 66 % (45 to 85) | 2 | 17 of 54 |
+| without turning | 232 | 152 | 66 % (45 to 85) | 2 | 17 of 54 |
 | without walls | 100 | 18 | 18 % (0 to 45) | 0 | 2 of 54 |
 | without fan limits | 100 | 18 | 18 % (0 to 45) | 0 | 2 of 54 |
 | without thrust lag | 93 | 11 | 12 % (0 to 32) | 0 | 3 of 54 |
@@ -48,20 +63,33 @@ Nine kinds of controller with six settings each, each flown from ten starts.
 | Kind of program | ideal | full | What fails at full was told |
 |---|---:|---:|---|
 | balanced | 60 of 60 | 32 of 60 | hit wall 18, never settled 10 |
-| own speed | 60 of 60 | 30 of 60 | hit wall 18, never settled 12 |
-| on-off | 49 of 60 | 20 of 60 | never settled 36, no brakes 4 |
+| own speed | 60 of 60 | 30 of 60 | hit wall 18, never settled 11, never faced 1 |
+| on-off | 49 of 60 | 20 of 60 | never settled 34, no brakes 4, never faced 2 |
 | by the clock | 16 of 60 | 0 of 60 | never arrived 59, drifted off 1 |
 | spring only | 0 of 60 | 0 of 60 | no brakes 60 |
 | no brakes | 0 of 60 | 0 of 60 | no brakes 38, drifted off 15, never arrived 5, never settled 2 |
 | wrong frame | 60 of 60 | 0 of 60 | wrong frame 60 |
-| degrees gain | 60 of 60 | 0 of 60 | never arrived 30, turn too strong 30 |
-| degrees limit | 60 of 60 | 0 of 60 | never settled 60 |
+| degrees gain | 60 of 60 | 0 of 60 | turn too strong 60 |
+| degrees limit | 60 of 60 | 0 of 60 | never faced 60 |
 
-Of 300 failed runs at `full` with a planted mistake, the first cause reported was that mistake in 188 (63 %).
+Of 300 failed runs at `full` with a planted mistake, the first cause reported was that mistake in 218 (73 %).
 
 <!-- kinds:end -->
 
-@@KINDS@@
+What this shows:
+
+- The two sound designs always pass in the ideal simulator and pass about half the time at `full`. Their design is right, but some of
+  their numbers are too strong or too gentle, and only the fuller simulator shows that.
+- `by the clock` (push for a worked-out time, then brake for the same time) is what a physics class would suggest. It never passed at `full`.
+- Always-fail mistakes (`spring only`, `no brakes`) need no realism at all. The ideal simulator already catches them.
+- More realism does not always mean fewer passes. `degrees gain` passes more often once fan limits are added (the figure above), because
+  the limits stop the spin from running away. Judging a half-realistic simulator by how strict it is would be a mistake.
+
+**Naming the mistake.** The rules were first written before the study, and then named the planted mistake in 188 of 300 failed runs
+([diagnosis_first_rules.csv](results/diagnosis_first_rules.csv), from commit 5616e57). Both gaps were degrees mistakes, so two rules were changed. The table above uses
+the new rules on the runs that prompted the change, so its score is flattering. On new settings and new starts
+([diagnosis_check.csv](results/diagnosis_check.csv)) they named 50 of 50, and none of the failed runs without a planted mistake was blamed
+on one. In the main study a few were: 3 were told they never faced the right way, and 4 that they forgot to brake. The same person wrote the mistakes and the rules, so real student code will do worse.
 
 ### Does it depend on the guesses?
 
@@ -85,7 +113,9 @@ Several parameters are assumed. Changing one at a time:
 
 <!-- settings:end -->
 
-@@SETTINGS@@
+Out of 540 verdicts, no change here moves more than 22. The two that matter most are the size of the sensor error and the cooling-fan push. The first
+has a source and the second is a guess below a published upper bound. Both shift the same borderline programs. No setting turned a `wrong frame` or degrees
+program into a pass, so the main answer does not depend on these guesses.
 
 ## The task
 
@@ -109,7 +139,53 @@ public class HoldBothPoints extends FlyerProgram {
 Every message says what happened, shows the line, and suggests one thing to try. These are real outputs, collected in
 [results/messages.txt](results/messages.txt) by `make demo`.
 
-@@MESSAGES@@
+<!-- messages:begin -->
+
+```
+$ driftroom run WaitsForever.java
+NOT FLOWN: there is a problem in the program.
+
+  Line 5 of WaitsForever.java:
+    while (me.toGoal().length() > 0.1) {
+  What happened: loop() started but never finished. It was still running this line
+                 when we stopped it.
+  Try this:      The robot cannot move while loop() is running, so waiting inside it
+                 waits forever. Use if instead of while: loop() is called again 5
+                 times a second.
+
+$ driftroom run Misspelled.java
+NOT FLOWN: there is a problem in the program.
+
+  Line 5 of Misspelled.java:
+    Vec3 v = me.velosity();
+  What happened: Java does not know what "velosity" is.
+  Try this:      Did you mean "velocity"? Capital letters matter.
+
+$ driftroom run ZeroDirection.java
+NOT FLOWN: there is a problem in the program.
+
+  Line 7 of ZeroDirection.java:
+    me.push(moved.direction().times(0.2));
+  What happened: The x part of your push is not a number (Java calls it NaN), so the
+                 robot cannot use it.
+  Try this:      This usually comes from dividing by zero, or the square root of a
+                 negative number. Check the value before you use it.
+
+$ driftroom run WrongFrame.java
+NOT YET: held 0 of 2 points in 15.4 seconds.
+
+  What happened: Your push was aimed using the room's directions, but the fans turn
+                 with the robot. Once the robot had turned, it pushed the wrong way.
+  Try this:      Wrap your push like this: me.push(me.toRobotFrame(yourPush));
+
+  What happened: The robot hit a wall at 0.38 metres per second. Anything over 0.10
+                 ends the run.
+  Try this:      Fly more slowly, or start braking sooner. If the robot was swinging
+                 back and forth, use smaller numbers: the readings are slightly old,
+                 so strong corrections overshoot.
+```
+
+<!-- messages:end -->
 
 A crash, an endless loop or a NaN is certain, so those messages are definite. Flight mistakes are inferred from the
 commands. For example, `wrong_frame` is found by fitting the push commands twice, once
@@ -120,7 +196,34 @@ against the distance and speed in the room's directions and once in the robot's,
 Runs go into an SQLite file under a seat number chosen by the teacher. There is nowhere to put a name.
 Mistakes are counted by seat, so one student retrying thirty times counts once.
 
-@@CLASS@@
+<!-- class:begin -->
+
+```
+(An invented class: these runs were scripted for the demonstration.)
+Class demo
+
+  seats  runs  seats_passed
+  12     37    8
+
+Most common mistakes (by seat)
+  title                                   seats  of_class  runs  later_passed  runs_to_pass
+  Forgot to brake                         5      42.0%     6     3             1.3
+  Mixed up room and robot directions      4      33.0%     6     3             1.0
+  Did not compile                         4      33.0%     5     3             2.0
+  Loop never finished                     2      17.0%     3     1             3.0
+  Never reached the point                 1      8.0%      3     0             -
+  Turn command far too strong (degrees?)  1      8.0%      2     1             2.0
+  Sent a number that is not a number      1      8.0%      1     0             -
+  Crashed                                 1      8.0%      1     1             2.0
+  Used something not allowed              1      8.0%      1     0             -
+
+Visit first (same problem three runs in a row)
+  seat  title
+  03    Mixed up room and robot directions
+  11    Never reached the point
+```
+
+<!-- class:end -->
 
 The views behind it (`common_mistakes`, `recovery`, `stuck`) are in [host/schema.sql](host/schema.sql) and work from any SQLite tool.
 
@@ -143,10 +246,13 @@ The views behind it (`common_mistakes`, `recovery`, `stuck`) are in [host/schema
 - **Replay** (`host/record.c`). A log holds the parameters, the seed and every command as raw bits, with a hash of the state after each step.
   Replaying needs no student code, so it works even for programs that use random numbers or crash. The core uses only `+ - * /` and
   `sqrt`, which IEEE 754 rounds exactly, and forbids fused multiply-adds. `sin` and `exp` would differ between C libraries.
-  Every study run was re-simulated from its own commands and had to match.
+  Every study run was re-simulated from its own commands and had to match. The whole study was also run twice and all 17,820 final
+  states agreed; [results/study_digest.txt](results/study_digest.txt) is their combined hash.
 - **Programs that differ each time.** `--twice` feeds the same readings to a second process and compares the commands.
 
-@@CROSS@@
+A log recorded on arm64 replays bit for bit in an x86-64 build (run under Rosetta on the same Mac). Built with fused multiply-adds
+allowed, the same log fails on its first step. `make replay-committed` repeats the check on your machine with [results/example.drlog](results/example.drlog).
+The Linux workflow is written but has not been run, because this repository has not been pushed.
 
 ## Checking the physics
 
@@ -221,4 +327,3 @@ tests/mutants.sh # break the code 17 ways and check that a test notices each
   software's own controller, speed limits or keep-out zones, or people.
 - The student classes compile for Java 8, with Android in mind, but no Android build exists. The C core would need to be called through the NDK.
 - The messages have not been read by a 13-year-old.
-@@MORE@@

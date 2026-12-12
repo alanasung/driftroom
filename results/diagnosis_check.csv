@@ -1,0 +1,23 @@
+program,verdict,reason,runs
+balanced/1,fail,never_settled,3
+balanced/1,pass,,2
+balanced/2,fail,hit_wall,5
+by the clock/1,fail,never_arrived,4
+by the clock/1,fail,drifted_off,1
+by the clock/2,fail,never_arrived,5
+degrees gain/1,fail,turn_too_strong,5
+degrees gain/2,fail,turn_too_strong,5
+degrees limit/1,fail,never_faced,5
+degrees limit/2,fail,never_faced,5
+no brakes/1,fail,no_brakes,5
+no brakes/2,fail,no_brakes,5
+on-off/1,fail,never_settled,5
+on-off/2,fail,never_settled,3
+on-off/2,fail,never_arrived,2
+own speed/1,fail,never_settled,3
+own speed/1,pass,,2
+own speed/2,fail,hit_wall,5
+spring only/1,fail,no_brakes,5
+spring only/2,fail,no_brakes,5
+wrong frame/1,fail,wrong_frame,5
+wrong frame/2,fail,wrong_frame,5

@@ -50,7 +50,7 @@ const message MESSAGES[] = {
       "You were still moving at %.2f metres per second at your closest to the point, so you flew past it.",
       "There is no friction here, so the robot keeps moving after the push stops. Push backwards before you arrive: take away velocity() times a number from your push." },
     { "hit_wall", "flying", "Hit a wall hard", "The robot hit a wall at %.2f metres per second. Anything over 0.10 ends the run.",
-      "Fly more slowly, or start braking sooner." },
+      "Fly more slowly, or start braking sooner. If the robot was swinging back and forth, use smaller numbers: the readings are slightly old, so strong corrections overshoot." },
     { "blew_up", "flying", "Numbers grew without limit", "The robot's speed grew until the simulator could not continue.", "Use much smaller numbers in push and turn." },
     { "barely_pushed", "flying", "Hardly pushed at all",
       "Your program hardly pushed. Only the moving air carried the robot.",
