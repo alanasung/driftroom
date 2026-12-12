@@ -30,7 +30,8 @@ int child_start(child *c, char *const argv[], child_limits limits);
 int child_send(child *c, const char *text, size_t n);
 /* Wait up to ms for one line; the newline is removed. */
 child_event child_read(child *c, char line[CHILD_LINE], int ms);
-/* Kill the child and everything it started, then return its wait status. */
-int child_stop(child *c);
+/* Kill the child and everything it started, then return its wait status. A child that is already
+ * on its way out gets grace_ms first, so that its own exit status is not lost. */
+int child_stop(child *c, int grace_ms);
 
 #endif

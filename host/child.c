@@ -150,11 +150,10 @@ child_event child_read(child *c, char line[CHILD_LINE], int ms)
     }
 }
 
-int child_stop(child *c)
+int child_stop(child *c, int grace_ms)
 {
     int status = 0;
-    /* A child that is already exiting gets a moment, so its own exit status is kept. */
-    long end = now_ms() + 200;
+    long end = now_ms() + grace_ms;
     if (c->in >= 0) close(c->in);
     c->in = -1;
     pid_t done = 0;

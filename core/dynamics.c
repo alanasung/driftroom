@@ -25,6 +25,10 @@ double wall_contact(const params *p, const state *s, vec3 *force, vec3 *torque)
 {
     double fastest = 0.0;
     *force = *torque = v3(0, 0, 0);
+    /* Corners lie within sqrt(3) half-sizes of the middle; 2 leaves room for the offset mass. */
+    double reach = 2 * p->half_size;
+    if (s->p.x > reach && s->p.x < p->room[0] - reach && s->p.y > reach && s->p.y < p->room[1] - reach
+        && s->p.z > reach && s->p.z < p->room[2] - reach) return 0.0;
     for (int corner = 0; corner < 8; corner++) {
         double h = p->half_size;
         vec3 arm = { (corner & 1 ? h : -h) - p->com[0], (corner & 2 ? h : -h) - p->com[1],

@@ -76,50 +76,50 @@ int main(int argc, char **argv)
     t = seconds();
     CHECK(child_read(&c, line, 300) == TOO_LATE, "a silent child runs out of time");
     CHECK(seconds() - t < 2, "promptly");
-    int status = child_stop(&c);
+    int status = child_stop(&c, 200);
     CHECK(WIFSIGNALED(status) && WTERMSIG(status) == SIGKILL, "and is killed");
     CHECK(kill(c.pid, 0) == -1 && errno == ESRCH, "and is gone");
 
     start(&c, "quiet", none);
     CHECK(child_read(&c, line, 5000) == GOT_EOF, "an early exit is noticed");
-    status = child_stop(&c);
+    status = child_stop(&c, 200);
     CHECK(WIFEXITED(status) && WEXITSTATUS(status) == 7, "with its own status");
 
     start(&c, "longline", none);
     CHECK(child_read(&c, line, 5000) == TOO_LONG, "an endless line does not fill our memory");
-    child_stop(&c);
+    child_stop(&c, 200);
 
     start(&c, "hog", (child_limits){ .max_rss = 100u << 20 });
     CHECK(child_read(&c, line, 20000) == TOO_BIG, "memory outside the Java heap is limited too");
-    child_stop(&c);
+    child_stop(&c, 200);
 
     start(&c, "spin", (child_limits){ .cpu_s = 1 });
     CHECK(child_read(&c, line, 20000) == GOT_EOF, "the kernel stops a child over its processor time");
-    status = child_stop(&c);
+    status = child_stop(&c, 200);
     CHECK(WIFSIGNALED(status) && (WTERMSIG(status) == SIGXCPU || WTERMSIG(status) == SIGKILL), "status %d", status);
 
     start(&c, "chatter", none);
     CHECK(child_read(&c, line, 10000) == GOT_LINE && !strcmp(line, "done"), "700 KB on stderr does not block it");
     CHECK(c.notes_len == CHILD_NOTES, "and only the first part is kept");
-    child_stop(&c);
+    child_stop(&c, 200);
 
     start(&c, "orphan", none);
     CHECK(child_read(&c, line, 5000) == GOT_LINE, "grandchild started");
     pid_t grandchild = (pid_t)atoi(line);
     CHECK(grandchild > 1 && kill(grandchild, 0) == 0, "and alive");
-    child_stop(&c);
+    child_stop(&c, 200);
     int gone = 0;
     for (int i = 0; i < 200 && !gone; i++) { gone = kill(grandchild, 0) == -1 && errno == ESRCH; usleep(10000); }
     CHECK(gone, "killing the child kills what it started");
 
     start(&c, "file", none);
     CHECK(child_read(&c, line, 5000) == GOT_LINE && !strcmp(line, "refused"), "cannot write a file: %s", line);
-    child_stop(&c);
+    child_stop(&c, 200);
 
     setenv("DRIFTROOM_SECRET", "1", 1);
     start(&c, "env", none);
     CHECK(child_read(&c, line, 5000) == GOT_LINE && !strcmp(line, "clean"), "environment is not passed on: %s", line);
-    child_stop(&c);
+    child_stop(&c, 200);
 
     FINISH("child");
 }

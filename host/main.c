@@ -159,7 +159,7 @@ static int next_line(record *r, child *c, char line[CHILD_LINE], int ms, int *st
     for (;;) {
         child_event ev = child_read(c, line, ms);
         if (ev != GOT_LINE) {
-            *status = child_stop(c);
+            *status = child_stop(c, 200);
             record_note(r, failure_code(ev, *status));
             return -1;
         }
@@ -170,7 +170,7 @@ static int next_line(record *r, child *c, char line[CHILD_LINE], int ms, int *st
         }
         if (line[0] == 'E' && line[1] == ' ') {
             note_error(r, line);
-            *status = child_stop(c);
+            *status = child_stop(c, 200);
             return -1;
         }
         return 0;
@@ -191,7 +191,7 @@ static void fly(record *r, const char *dir, char *notes, size_t notes_size)
         alive = 1;
         if (strcmp(line, "R")) {
             record_note(r, "broke_protocol");
-            child_stop(&c);
+            child_stop(&c, 200);
             alive = 0;
         }
     }
@@ -205,7 +205,7 @@ static void fly(record *r, const char *dir, char *notes, size_t notes_size)
         if (bad) {
             noted *why = record_note(r, bad == -2 ? "bad_number" : "broke_protocol");
             snprintf(why->detail, sizeof why->detail, "%s", bad == -2 ? "command" : "");
-            child_stop(&c);
+            child_stop(&c, 200);
             alive = 0;
             break;
         }
@@ -213,7 +213,7 @@ static void fly(record *r, const char *dir, char *notes, size_t notes_size)
         world_step(&w, command);
         r->hashes[r->ticks++] = w.hash;
     }
-    if (alive) child_stop(&c);
+    if (alive) child_stop(&c, 0);
     if (notes) snprintf(notes, notes_size, "%.*s", (int)c.notes_len, c.notes);
 
     r->points_held = w.leg;
@@ -264,7 +264,7 @@ static int compile(record *r, const char *source, const char *out)
     if (child_start(&c, argv, (child_limits){ .max_rss = 700u * MB, .cpu_s = 60, .may_write = 1 }))
         die("cannot start java", NULL);
     child_event ev = child_read(&c, line, 2 * START_MS);
-    int status = child_stop(&c);
+    int status = child_stop(&c, 200);
     if (ev == GOT_EOF && WIFEXITED(status) && WEXITSTATUS(status) == 0) return 0;
     if (ev != GOT_LINE || strncmp(line, "E compile\t", 10)) die("the compiler failed to run", c.notes);
     note_error(r, line);
@@ -514,7 +514,7 @@ static int cmd_batch(int argc, char **argv)
     if (!f) die("cannot read", jobs);
     sqlite3 *d = db_open(db);
     char line[2048], dir[PATH_MAX], program[NAME], label[NAME], level[NAME], settings[256], seed[32];
-    int n = 0, done = 0, unreplayable = 0;
+    int n = 0, done = 0, skipped = 0, unreplayable = 0;
     while (fgets(line, sizeof line, f)) {
         line[strcspn(line, "\n")] = 0;
         if (n++ % parts != part) continue;
@@ -542,6 +542,7 @@ static int cmd_batch(int argc, char **argv)
         r.features = parse_level(level);
         params_default(&r.p);
         parse_settings(&r.p, settings);
+        if (db_has(d, &r)) { record_free(&r); skipped++; continue; } /* resuming */
         fly(&r, dir, NULL, 0);
         unreplayable += !r.replays;
         db_begin(d);
@@ -552,7 +553,7 @@ static int cmd_batch(int argc, char **argv)
     }
     fclose(f);
     sqlite3_close(d);
-    printf("part %d/%d: %d runs, %d did not replay\n", part, parts, done, unreplayable);
+    printf("part %d/%d: %d runs, %d already stored, %d did not replay\n", part, parts, done, skipped, unreplayable);
     return unreplayable != 0;
 }
 

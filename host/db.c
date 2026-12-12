@@ -92,6 +92,20 @@ void db_save(sqlite3 *db, const record *r)
     sqlite3_finalize(s);
 }
 
+int db_has(sqlite3 *db, const record *r)
+{
+    sqlite3_stmt *s;
+    must(db, sqlite3_prepare_v2(db,
+        "SELECT 1 FROM run WHERE class = ? AND seat = ? AND level = ? AND settings = ? AND seed = ?"
+        " AND program_hash = ?", -1, &s, NULL));
+    text(s, 1, r->class_name); text(s, 2, r->seat); text(s, 3, r->level); text(s, 4, r->settings);
+    sqlite3_bind_int64(s, 5, (sqlite3_int64)r->seed); hex(s, 6, r->program_hash);
+    int rc = sqlite3_step(s);
+    must(db, rc);
+    sqlite3_finalize(s);
+    return rc == SQLITE_ROW;
+}
+
 void db_table(sqlite3 *db, const char *sql, const char *class_name)
 {
     enum { COLS = 8, ROWS = 64, CELL = 48 };

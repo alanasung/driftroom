@@ -17,7 +17,7 @@ CREATE TABLE IF NOT EXISTS run (
     state_hash   TEXT NOT NULL,
     replays      INTEGER NOT NULL           -- 1 if re-simulating the commands gave the same hash
 );
-CREATE INDEX IF NOT EXISTS run_by_seat ON run (class, seat, id);
+CREATE INDEX IF NOT EXISTS run_by_seat ON run (class, seat, seed);
 
 CREATE TABLE IF NOT EXISTS finding (
     run_id INTEGER NOT NULL REFERENCES run (id) ON DELETE CASCADE,
