@@ -1,0 +1,7 @@
+limit,model,model_centred_mass,published
+force x (N),0.7979,0.8490,0.849
+force y (N),0.4181,0.4245,0.406
+force z (N),0.7619,0.8490,
+torque x (N m),0.0759,0.0759,0.126
+torque y (N m),0.0385,0.0385,0.126
+torque z (N m),0.0759,0.0759,0.126

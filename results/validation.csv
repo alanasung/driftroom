@@ -1,0 +1,53 @@
+case,method,step_s,error,order,rule,status
+symmetric top precession,euler,0.16,1.651431e-02,,reference,ok
+symmetric top precession,euler,0.08,6.963682e-03,1.246,reference,ok
+symmetric top precession,euler,0.04,4.749340e-03,0.552,reference,ok
+symmetric top precession,euler,0.02,2.745157e-03,0.791,reference,ok
+symmetric top precession,euler,0.01,1.468075e-03,0.903,reference,ok
+symmetric top precession,euler,0.005,7.581640e-04,0.953,order in [0.9; 1.2],ok
+symmetric top precession,rk4,0.16,3.086977e-06,,reference,ok
+symmetric top precession,rk4,0.08,1.931796e-07,3.998,reference,ok
+symmetric top precession,rk4,0.04,1.207752e-08,4.000,reference,ok
+symmetric top precession,rk4,0.02,7.549055e-10,4.000,reference,ok
+symmetric top precession,rk4,0.01,4.717578e-11,4.000,reference,ok
+symmetric top precession,rk4,0.005,2.951433e-12,3.999,order in [3.9; 4.1],ok
+asymmetric top (Jacobi elliptic),euler,0.64,3.717195e-02,,reference,ok
+asymmetric top (Jacobi elliptic),euler,0.32,1.817798e-02,1.032,reference,ok
+asymmetric top (Jacobi elliptic),euler,0.16,8.988617e-03,1.016,reference,ok
+asymmetric top (Jacobi elliptic),euler,0.08,4.469428e-03,1.008,reference,ok
+asymmetric top (Jacobi elliptic),euler,0.04,2.228521e-03,1.004,reference,ok
+asymmetric top (Jacobi elliptic),euler,0.02,1.112716e-03,1.002,order in [0.9; 1.2],ok
+asymmetric top (Jacobi elliptic),rk4,0.64,1.078992e-07,,reference,ok
+asymmetric top (Jacobi elliptic),rk4,0.32,6.763033e-09,3.996,reference,ok
+asymmetric top (Jacobi elliptic),rk4,0.16,4.232346e-10,3.998,reference,ok
+asymmetric top (Jacobi elliptic),rk4,0.08,2.647047e-11,3.999,reference,ok
+asymmetric top (Jacobi elliptic),rk4,0.04,1.655060e-12,3.999,reference,ok
+asymmetric top (Jacobi elliptic),rk4,0.02,1.044268e-13,3.986,order in [3.9; 4.1],ok
+approach to terminal velocity,euler,4,2.604383e+00,,reference,ok
+approach to terminal velocity,euler,2,1.285962e+00,1.018,reference,ok
+approach to terminal velocity,euler,1,6.389515e-01,1.009,reference,ok
+approach to terminal velocity,euler,0.5,3.184719e-01,1.005,reference,ok
+approach to terminal velocity,euler,0.25,1.589855e-01,1.002,order in [0.9; 1.1],ok
+approach to terminal velocity,rk4,4,2.826915e-06,,reference,ok
+approach to terminal velocity,rk4,2,1.950543e-07,3.857,reference,ok
+approach to terminal velocity,rk4,1,1.276848e-08,3.933,reference,ok
+approach to terminal velocity,rk4,0.5,8.161252e-10,3.968,reference,ok
+approach to terminal velocity,rk4,0.25,5.158585e-11,3.984,order in [3.8; 4.2],ok
+thrust lag,euler,0.06,5.760832e-05,,reference,ok
+thrust lag,euler,0.03,3.186517e-05,0.854,reference,ok
+thrust lag,euler,0.015,1.659720e-05,0.941,reference,ok
+thrust lag,euler,0.0075,8.453014e-06,0.973,reference,ok
+thrust lag,euler,0.00375,4.263705e-06,0.987,order in [0.9; 1.1],ok
+thrust lag,rk4,0.06,1.026333e-07,,reference,ok
+thrust lag,rk4,0.03,5.420782e-09,4.243,reference,ok
+thrust lag,rk4,0.015,3.116097e-10,4.121,reference,ok
+thrust lag,rk4,0.0075,1.867939e-11,4.060,reference,ok
+thrust lag,rk4,0.00375,1.143375e-12,4.030,order in [3.8; 4.2],ok
+angular momentum drift over 150 s (relative),rk4,0.004,5.357600e-14,,below 1e-10,ok
+rotational energy drift over 150 s (relative),rk4,0.004,1.114975e-14,,below 1e-10,ok
+linear momentum drift over 150 s (relative),rk4,0.004,0.000000e+00,,below 1e-12,ok
+angular momentum drift over 150 s (relative),euler,0.02,1.307031e-03,,below 0.05,ok
+rotational energy drift over 150 s (relative),euler,0.02,2.302070e-03,,below 0.05,ok
+linear momentum drift over 150 s (relative),euler,0.02,0.000000e+00,,below 1e-12,ok
+wall rebound ratio (damping 0; exact 1.0000),rk4,0.004,7.588380e-06,,below 0.01,ok
+wall rebound ratio (damping 0.2155; exact 0.5502),rk4,0.004,2.546206e-03,,below 0.01,ok

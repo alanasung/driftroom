@@ -1,0 +1,6 @@
+build/
+.DS_Store
+*.dSYM/
+*.db
+*.db-wal
+*.db-shm
