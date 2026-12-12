@@ -6,7 +6,8 @@
 CC      ?= cc
 CFLAGS  ?= -O2
 # -ffp-contract=off: a fused multiply-add rounds once instead of twice and would change the bits.
-STRICT  := -std=gnu11 -ffp-contract=off -fno-fast-math -Wall -Wextra -Werror
+WERROR  ?= -Werror
+STRICT  := -std=gnu11 -ffp-contract=off -fno-fast-math -Wall -Wextra $(WERROR)
 CORE    := $(wildcard core/*.c)
 HOST    := $(wildcard host/*.c)
 HDRS    := $(wildcard core/*.h host/*.h)

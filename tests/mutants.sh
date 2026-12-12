@@ -13,10 +13,9 @@ mutant() { # name, file, sed expression, command that must fail
     cp -R core host sdk runner tests examples Makefile "$copy"
     cd "$copy" || exit 2
     sed -i.bak "$3" "$2"
-    sed -i.bak 's/ -Werror$//' Makefile # a broken version may leave a variable unused
     count=$((count + 1))
     if cmp -s "$2" "$2.bak"; then echo "  FAIL $1: the change did not apply"; failed=$((failed + 1))
-    elif ! make -s build/driftroom build/validate build/test_core build/test_child >build.log 2>&1; then
+    elif ! make -s WERROR= build/driftroom build/validate build/test_core build/test_child >build.log 2>&1; then
         echo "  FAIL $1: did not build"; tail -3 build.log; failed=$((failed + 1))
     elif (eval "$4") >out.log 2>&1; then echo "  FAIL $1: survived"; failed=$((failed + 1))
     else echo "  caught  $1"; fi

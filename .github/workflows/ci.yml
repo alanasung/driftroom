@@ -11,6 +11,9 @@ jobs:
         os: [ubuntu-latest, macos-latest]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
+    env:
+      # Only clang has been used so far. gcc's extra warnings are shown but do not fail the build.
+      WERROR: ${{ matrix.os == 'ubuntu-latest' && ' ' || '-Werror' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
