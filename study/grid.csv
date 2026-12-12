@@ -1,0 +1,55 @@
+family,template,variant,constants
+balanced,Balanced,1,PUSH=0.096 BRAKE=1.34
+balanced,Balanced,2,PUSH=0.31 BRAKE=2.41
+balanced,Balanced,3,PUSH=0.862 BRAKE=4.02
+balanced,Balanced,4,PUSH=2.395 BRAKE=6.71
+balanced,Balanced,5,PUSH=6.131 BRAKE=10.73
+balanced,Balanced,6,PUSH=13.795 BRAKE=16.09
+own speed,OwnSpeed,1,PUSH=0.096 BRAKE=1.34
+own speed,OwnSpeed,2,PUSH=0.31 BRAKE=2.41
+own speed,OwnSpeed,3,PUSH=0.862 BRAKE=4.02
+own speed,OwnSpeed,4,PUSH=2.395 BRAKE=6.71
+own speed,OwnSpeed,5,PUSH=6.131 BRAKE=10.73
+own speed,OwnSpeed,6,PUSH=13.795 BRAKE=16.09
+on-off,OnOff,1,FORCE=0.1 BAND=0.04
+on-off,OnOff,2,FORCE=0.1 BAND=0.08
+on-off,OnOff,3,FORCE=0.2 BAND=0.04
+on-off,OnOff,4,FORCE=0.2 BAND=0.08
+on-off,OnOff,5,FORCE=0.4 BAND=0.04
+on-off,OnOff,6,FORCE=0.4 BAND=0.08
+by the clock,ByTheClock,1,FORCE=0.05 MASS=9.58
+by the clock,ByTheClock,2,FORCE=0.05 MASS=10
+by the clock,ByTheClock,3,FORCE=0.1 MASS=9.58
+by the clock,ByTheClock,4,FORCE=0.1 MASS=10
+by the clock,ByTheClock,5,FORCE=0.2 MASS=9.58
+by the clock,ByTheClock,6,FORCE=0.2 MASS=10
+spring only,SpringOnly,1,PUSH=0.096
+spring only,SpringOnly,2,PUSH=0.31
+spring only,SpringOnly,3,PUSH=0.862
+spring only,SpringOnly,4,PUSH=2.395
+spring only,SpringOnly,5,PUSH=6.131
+spring only,SpringOnly,6,PUSH=13.795
+no brakes,NoBrakes,1,FORCE=0.05 CRUISE=0.03
+no brakes,NoBrakes,2,FORCE=0.05 CRUISE=0.08
+no brakes,NoBrakes,3,FORCE=0.05 CRUISE=0.2
+no brakes,NoBrakes,4,FORCE=0.2 CRUISE=0.03
+no brakes,NoBrakes,5,FORCE=0.2 CRUISE=0.08
+no brakes,NoBrakes,6,FORCE=0.2 CRUISE=0.2
+wrong frame,WrongFrame,1,PUSH=0.096 BRAKE=1.34
+wrong frame,WrongFrame,2,PUSH=0.31 BRAKE=2.41
+wrong frame,WrongFrame,3,PUSH=0.862 BRAKE=4.02
+wrong frame,WrongFrame,4,PUSH=2.395 BRAKE=6.71
+wrong frame,WrongFrame,5,PUSH=6.131 BRAKE=10.73
+wrong frame,WrongFrame,6,PUSH=13.795 BRAKE=16.09
+degrees gain,DegreesGain,1,TURN=0.01 SPIN_TOO=false
+degrees gain,DegreesGain,2,TURN=0.01 SPIN_TOO=true
+degrees gain,DegreesGain,3,TURN=0.02 SPIN_TOO=false
+degrees gain,DegreesGain,4,TURN=0.02 SPIN_TOO=true
+degrees gain,DegreesGain,5,TURN=0.04 SPIN_TOO=false
+degrees gain,DegreesGain,6,TURN=0.04 SPIN_TOO=true
+degrees limit,DegreesLimit,1,CLOSE=5 STEADY=0.06
+degrees limit,DegreesLimit,2,CLOSE=5 STEADY=0.12
+degrees limit,DegreesLimit,3,CLOSE=10 STEADY=0.06
+degrees limit,DegreesLimit,4,CLOSE=10 STEADY=0.12
+degrees limit,DegreesLimit,5,CLOSE=15 STEADY=0.06
+degrees limit,DegreesLimit,6,CLOSE=15 STEADY=0.12
