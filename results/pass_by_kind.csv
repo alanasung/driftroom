@@ -1,0 +1,208 @@
+kind,level,passes,runs
+balanced,full,32,60
+balanced,full-air,40,60
+balanced,full-delay,36,60
+balanced,full-fine,31,60
+balanced,full-lag,36,60
+balanced,full-limits,50,60
+balanced,full-turning,31,60
+balanced,full-walls,40,60
+balanced,ideal,60,60
+balanced,ideal+air,50,60
+balanced,ideal+delay,60,60
+balanced,ideal+fine,60,60
+balanced,ideal+fine+turning,60,60
+balanced,ideal+fine+turning+walls,60,60
+balanced,ideal+fine+turning+walls+limits,50,60
+balanced,ideal+fine+turning+walls+limits+lag,40,60
+balanced,ideal+fine+turning+walls+limits+lag+air,39,60
+balanced,ideal+fine+turning+walls+limits+lag+air+delay,33,60
+balanced,ideal+lag,60,60
+balanced,ideal+limits,60,60
+balanced,ideal+noise,60,60
+balanced,ideal+turning,60,60
+balanced,ideal+walls,60,60
+own speed,full,30,60
+own speed,full-air,40,60
+own speed,full-delay,33,60
+own speed,full-fine,31,60
+own speed,full-lag,31,60
+own speed,full-limits,30,60
+own speed,full-turning,30,60
+own speed,full-walls,40,60
+own speed,ideal,60,60
+own speed,ideal+air,50,60
+own speed,ideal+delay,60,60
+own speed,ideal+fine,60,60
+own speed,ideal+fine+turning,60,60
+own speed,ideal+fine+turning+walls,60,60
+own speed,ideal+fine+turning+walls+limits,50,60
+own speed,ideal+fine+turning+walls+limits+lag,40,60
+own speed,ideal+fine+turning+walls+limits+lag+air,38,60
+own speed,ideal+fine+turning+walls+limits+lag+air+delay,33,60
+own speed,ideal+lag,60,60
+own speed,ideal+limits,60,60
+own speed,ideal+noise,40,60
+own speed,ideal+turning,60,60
+own speed,ideal+walls,60,60
+on-off,full,20,60
+on-off,full-air,20,60
+on-off,full-delay,31,60
+on-off,full-fine,20,60
+on-off,full-lag,26,60
+on-off,full-limits,20,60
+on-off,full-turning,20,60
+on-off,full-walls,20,60
+on-off,ideal,49,60
+on-off,ideal+air,40,60
+on-off,ideal+delay,27,60
+on-off,ideal+fine,49,60
+on-off,ideal+fine+turning,50,60
+on-off,ideal+fine+turning+walls,50,60
+on-off,ideal+fine+turning+walls+limits,50,60
+on-off,ideal+fine+turning+walls+limits+lag,38,60
+on-off,ideal+fine+turning+walls+limits+lag+air,38,60
+on-off,ideal+fine+turning+walls+limits+lag+air+delay,18,60
+on-off,ideal+lag,33,60
+on-off,ideal+limits,49,60
+on-off,ideal+noise,42,60
+on-off,ideal+turning,50,60
+on-off,ideal+walls,49,60
+by the clock,full,0,60
+by the clock,full-air,0,60
+by the clock,full-delay,0,60
+by the clock,full-fine,0,60
+by the clock,full-lag,0,60
+by the clock,full-limits,0,60
+by the clock,full-turning,0,60
+by the clock,full-walls,0,60
+by the clock,ideal,16,60
+by the clock,ideal+air,0,60
+by the clock,ideal+delay,16,60
+by the clock,ideal+fine,16,60
+by the clock,ideal+fine+turning,9,60
+by the clock,ideal+fine+turning+walls,9,60
+by the clock,ideal+fine+turning+walls+limits,11,60
+by the clock,ideal+fine+turning+walls+limits+lag,0,60
+by the clock,ideal+fine+turning+walls+limits+lag+air,0,60
+by the clock,ideal+fine+turning+walls+limits+lag+air+delay,0,60
+by the clock,ideal+lag,16,60
+by the clock,ideal+limits,16,60
+by the clock,ideal+noise,13,60
+by the clock,ideal+turning,11,60
+by the clock,ideal+walls,16,60
+spring only,full,0,60
+spring only,full-air,0,60
+spring only,full-delay,0,60
+spring only,full-fine,0,60
+spring only,full-lag,0,60
+spring only,full-limits,0,60
+spring only,full-turning,0,60
+spring only,full-walls,0,60
+spring only,ideal,0,60
+spring only,ideal+air,0,60
+spring only,ideal+delay,0,60
+spring only,ideal+fine,0,60
+spring only,ideal+fine+turning,0,60
+spring only,ideal+fine+turning+walls,0,60
+spring only,ideal+fine+turning+walls+limits,0,60
+spring only,ideal+fine+turning+walls+limits+lag,0,60
+spring only,ideal+fine+turning+walls+limits+lag+air,0,60
+spring only,ideal+fine+turning+walls+limits+lag+air+delay,0,60
+spring only,ideal+lag,0,60
+spring only,ideal+limits,0,60
+spring only,ideal+noise,0,60
+spring only,ideal+turning,0,60
+spring only,ideal+walls,0,60
+no brakes,full,0,60
+no brakes,full-air,0,60
+no brakes,full-delay,0,60
+no brakes,full-fine,0,60
+no brakes,full-lag,0,60
+no brakes,full-limits,0,60
+no brakes,full-turning,0,60
+no brakes,full-walls,0,60
+no brakes,ideal,0,60
+no brakes,ideal+air,0,60
+no brakes,ideal+delay,0,60
+no brakes,ideal+fine,0,60
+no brakes,ideal+fine+turning,0,60
+no brakes,ideal+fine+turning+walls,0,60
+no brakes,ideal+fine+turning+walls+limits,0,60
+no brakes,ideal+fine+turning+walls+limits+lag,0,60
+no brakes,ideal+fine+turning+walls+limits+lag+air,0,60
+no brakes,ideal+fine+turning+walls+limits+lag+air+delay,0,60
+no brakes,ideal+lag,0,60
+no brakes,ideal+limits,0,60
+no brakes,ideal+noise,0,60
+no brakes,ideal+turning,0,60
+no brakes,ideal+walls,0,60
+wrong frame,full,0,60
+wrong frame,full-air,0,60
+wrong frame,full-delay,0,60
+wrong frame,full-fine,0,60
+wrong frame,full-lag,0,60
+wrong frame,full-limits,0,60
+wrong frame,full-turning,31,60
+wrong frame,full-walls,0,60
+wrong frame,ideal,60,60
+wrong frame,ideal+air,50,60
+wrong frame,ideal+delay,60,60
+wrong frame,ideal+fine,60,60
+wrong frame,ideal+fine+turning,0,60
+wrong frame,ideal+fine+turning+walls,0,60
+wrong frame,ideal+fine+turning+walls+limits,0,60
+wrong frame,ideal+fine+turning+walls+limits+lag,0,60
+wrong frame,ideal+fine+turning+walls+limits+lag+air,0,60
+wrong frame,ideal+fine+turning+walls+limits+lag+air+delay,0,60
+wrong frame,ideal+lag,60,60
+wrong frame,ideal+limits,60,60
+wrong frame,ideal+noise,60,60
+wrong frame,ideal+turning,0,60
+wrong frame,ideal+walls,60,60
+degrees gain,full,0,60
+degrees gain,full-air,0,60
+degrees gain,full-delay,0,60
+degrees gain,full-fine,0,60
+degrees gain,full-lag,0,60
+degrees gain,full-limits,0,60
+degrees gain,full-turning,60,60
+degrees gain,full-walls,0,60
+degrees gain,ideal,60,60
+degrees gain,ideal+air,60,60
+degrees gain,ideal+delay,60,60
+degrees gain,ideal+fine,60,60
+degrees gain,ideal+fine+turning,10,60
+degrees gain,ideal+fine+turning+walls,10,60
+degrees gain,ideal+fine+turning+walls+limits,40,60
+degrees gain,ideal+fine+turning+walls+limits+lag,30,60
+degrees gain,ideal+fine+turning+walls+limits+lag+air,0,60
+degrees gain,ideal+fine+turning+walls+limits+lag+air+delay,0,60
+degrees gain,ideal+lag,60,60
+degrees gain,ideal+limits,60,60
+degrees gain,ideal+noise,60,60
+degrees gain,ideal+turning,10,60
+degrees gain,ideal+walls,60,60
+degrees limit,full,0,60
+degrees limit,full-air,0,60
+degrees limit,full-delay,0,60
+degrees limit,full-fine,0,60
+degrees limit,full-lag,0,60
+degrees limit,full-limits,0,60
+degrees limit,full-turning,60,60
+degrees limit,full-walls,0,60
+degrees limit,ideal,60,60
+degrees limit,ideal+air,60,60
+degrees limit,ideal+delay,60,60
+degrees limit,ideal+fine,60,60
+degrees limit,ideal+fine+turning,0,60
+degrees limit,ideal+fine+turning+walls,0,60
+degrees limit,ideal+fine+turning+walls+limits,0,60
+degrees limit,ideal+fine+turning+walls+limits+lag,0,60
+degrees limit,ideal+fine+turning+walls+limits+lag+air,0,60
+degrees limit,ideal+fine+turning+walls+limits+lag+air+delay,0,60
+degrees limit,ideal+lag,60,60
+degrees limit,ideal+limits,60,60
+degrees limit,ideal+noise,60,60
+degrees limit,ideal+turning,0,60
+degrees limit,ideal+walls,60,60

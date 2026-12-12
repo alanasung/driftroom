@@ -54,7 +54,10 @@ public final class Report {
         for (String line : lines.subList(1, lines.size())) {
             String[] c = line.split(",", -1);
             Run r = new Run(c[0], c[1], c[2], Integer.parseInt(c[3]), c[4].equals("pass"), c[5], Double.parseDouble(c[6]));
-            if (c[4].equals("error")) throw new IOException("a study program crashed: " + line);
+            /* Without fan limits an unstable program can run away until it asks for over a million
+             * newtons, which the referee refuses. That is a failure like any other. A crash or a
+             * timeout would mean the study itself is broken. */
+            if (c[4].equals("error") && !c[5].equals("bad_number")) throw new IOException("a study program crashed: " + line);
             if (index.put(key(r.program, r.level, r.settings, r.seed), r) != null) throw new IOException("twice: " + line);
             if (!programs.contains(r.program)) programs.add(r.program);
             if (!seeds.contains(r.seed)) seeds.add(r.seed);

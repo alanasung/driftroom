@@ -63,7 +63,7 @@ EXPORT = SELECT seat AS program, level, replace(settings, ',', ';') AS settings,
 study: build/driftroom validate
 	java -cp build/java study/Jobs.java build/study $(SEEDS) build/java
 	$(call RUN2,build/study/jobs.tsv,build/study.db)
-	sqlite3 -header -csv build/study.db "$(EXPORT)" | tr -d '\r' > results/study_runs.csv
+	sqlite3 -header -csv build/study.db "$(EXPORT)" | tr -d '\r"' > results/study_runs.csv
 	$(MAKE) report demo
 
 # One start per program, and only the levels: checks the machinery, not the conclusions.
@@ -79,6 +79,7 @@ report:
 	java study/Report.java
 
 demo: build/driftroom
+	build/driftroom run examples/HoldBothPoints.java --log results/example.drlog
 	study/class_demo.sh
 	study/messages.sh
 

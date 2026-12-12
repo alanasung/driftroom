@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 416" width="740" height="416" role="img" aria-label="False passes caused by leaving out one feature">
+<style>
+  .bg{fill:#ffffff}.ink{fill:#191919}.soft{fill:#666666}.mark{fill:#257de0}.grid{stroke:#e4e4e4}.err{stroke:#191919}
+  text{font:13px system-ui,-apple-system,"Segoe UI",sans-serif}.title{font-size:16px;font-weight:600}.small{font-size:12px}
+  @media (prefers-color-scheme:dark){.bg{fill:#191919}.ink{fill:#efefef}.soft{fill:#9c9c9c}.mark{fill:#338ced}.grid{stroke:#383838}.err{stroke:#efefef}}
+</style>
+<rect class="bg" width="740" height="416"/>
+<text x="16.0" y="26.0" class="title ink" text-anchor="start">What each simplification hides</text>
+<text x="16.0" y="46.0" class="small soft" text-anchor="start">Of the runs that pass with one feature left out, the percent that fail in the full simulator.</text>
+<text x="16.0" y="62.0" class="small soft" text-anchor="start">Lines: 95 % interval from resampling programs.</text>
+<line class="grid" x1="200.0" x2="200.0" y1="84" y2="356"/>
+<text x="200.0" y="374.0" class="small soft" text-anchor="middle">0 %</text>
+<line class="grid" x1="293.3" x2="293.3" y1="84" y2="356"/>
+<text x="293.3" y="374.0" class="small soft" text-anchor="middle">20 %</text>
+<line class="grid" x1="386.7" x2="386.7" y1="84" y2="356"/>
+<text x="386.7" y="374.0" class="small soft" text-anchor="middle">40 %</text>
+<line class="grid" x1="480.0" x2="480.0" y1="84" y2="356"/>
+<text x="480.0" y="374.0" class="small soft" text-anchor="middle">60 %</text>
+<line class="grid" x1="573.3" x2="573.3" y1="84" y2="356"/>
+<text x="573.3" y="374.0" class="small soft" text-anchor="middle">80 %</text>
+<text x="190.0" y="105.0" class="ink" text-anchor="end">no small accurate time steps</text>
+<g><title>without small accurate time steps: 2 of 82 passes are false</title><path class="mark" d="M200 93.0 h7.4 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 h-7.4 z"/><line class="err" stroke-width="1.5" x1="200.0" x2="242.4" y1="101.0" y2="101.0"/></g>
+<text x="250.4" y="105.0" class="small ink" text-anchor="start">2 of 82</text>
+<text x="190.0" y="139.0" class="ink" text-anchor="end">no the robot turns</text>
+<g><title>without the robot turns: 152 of 232 passes are false</title><path class="mark" d="M200 127.0 h301.7 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 h-301.7 z"/><line class="err" stroke-width="1.5" x1="410.5" x2="597.4" y1="135.0" y2="135.0"/></g>
+<text x="605.4" y="139.0" class="small ink" text-anchor="start">152 of 232</text>
+<text x="190.0" y="173.0" class="ink" text-anchor="end">no walls</text>
+<g><title>without walls: 18 of 100 passes are false</title><path class="mark" d="M200 161.0 h80.0 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 h-80.0 z"/><line class="err" stroke-width="1.5" x1="200.0" x2="410.0" y1="169.0" y2="169.0"/></g>
+<text x="418.0" y="173.0" class="small ink" text-anchor="start">18 of 100</text>
+<text x="190.0" y="207.0" class="ink" text-anchor="end">no fan limits</text>
+<g><title>without fan limits: 18 of 100 passes are false</title><path class="mark" d="M200 195.0 h80.0 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 h-80.0 z"/><line class="err" stroke-width="1.5" x1="200.0" x2="410.0" y1="203.0" y2="203.0"/></g>
+<text x="418.0" y="207.0" class="small ink" text-anchor="start">18 of 100</text>
+<text x="190.0" y="241.0" class="ink" text-anchor="end">no thrust lag</text>
+<g><title>without thrust lag: 11 of 93 passes are false</title><path class="mark" d="M200 229.0 h51.2 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 h-51.2 z"/><line class="err" stroke-width="1.5" x1="200.0" x2="350.8" y1="237.0" y2="237.0"/></g>
+<text x="358.8" y="241.0" class="small ink" text-anchor="start">11 of 93</text>
+<text x="190.0" y="275.0" class="ink" text-anchor="end">no drag, airflow, cooling fan</text>
+<g><title>without drag, airflow, cooling fan: 20 of 100 passes are false</title><path class="mark" d="M200 263.0 h89.3 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 h-89.3 z"/><line class="err" stroke-width="1.5" x1="200.0" x2="433.3" y1="271.0" y2="271.0"/></g>
+<text x="441.3" y="275.0" class="small ink" text-anchor="start">20 of 100</text>
+<text x="190.0" y="309.0" class="ink" text-anchor="end">no delayed readings</text>
+<g><title>without delayed readings: 18 of 100 passes are false</title><path class="mark" d="M200 297.0 h80.0 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 h-80.0 z"/><line class="err" stroke-width="1.5" x1="211.4" x2="401.5" y1="305.0" y2="305.0"/></g>
+<text x="409.5" y="309.0" class="small ink" text-anchor="start">18 of 100</text>
+<text x="190.0" y="343.0" class="ink" text-anchor="end">no noisy readings</text>
+<g><title>without noisy readings: 5 of 84 passes are false</title><path class="mark" d="M200 331.0 h23.8 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 h-23.8 z"/><line class="err" stroke-width="1.5" x1="200.0" x2="289.7" y1="339.0" y2="339.0"/></g>
+<text x="297.7" y="343.0" class="small ink" text-anchor="start">5 of 84</text>
+</svg>

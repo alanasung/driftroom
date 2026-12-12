@@ -1,0 +1,36 @@
+group,name,level,pairs,pass_here,pass_full,false_pass,false_fail,false_pass_rate,ci_low,ci_high,programs_flipped
+full minus one,"without small accurate time steps",full-fine,540,82,82,2,2,0.0244,0.0000,0.0909,2
+full minus one,"without the robot turns",full-turning,540,232,82,152,2,0.6552,0.4510,0.8515,17
+full minus one,"without walls",full-walls,540,100,82,18,0,0.1800,0.0000,0.4500,2
+full minus one,"without fan limits",full-limits,540,100,82,18,0,0.1800,0.0000,0.4500,2
+full minus one,"without thrust lag",full-lag,540,93,82,11,0,0.1183,0.0000,0.3231,3
+full minus one,"without drag, airflow, cooling fan",full-air,540,100,82,20,2,0.2000,0.0000,0.5000,3
+full minus one,"without delayed readings",full-delay,540,100,82,18,0,0.1800,0.0244,0.4318,4
+full minus one,"without noisy readings",ideal+fine+turning+walls+limits+lag+air+delay,540,84,82,5,3,0.0595,0.0000,0.1923,3
+ideal plus one,"ideal with small accurate time steps",ideal+fine,540,365,82,283,0,0.7753,0.6306,0.9054,31
+ideal plus one,"ideal with the robot turns",ideal+turning,540,191,82,109,0,0.5707,0.3441,0.7925,12
+ideal plus one,"ideal with walls",ideal+walls,540,365,82,283,0,0.7753,0.6306,0.9054,31
+ideal plus one,"ideal with fan limits",ideal+limits,540,365,82,283,0,0.7753,0.6306,0.9054,31
+ideal plus one,"ideal with thrust lag",ideal+lag,540,349,82,275,8,0.7880,0.6427,0.9144,32
+ideal plus one,"ideal with drag, airflow, cooling fan",ideal+air,540,310,82,228,0,0.7355,0.5714,0.8857,23
+ideal plus one,"ideal with delayed readings",ideal+delay,540,343,82,261,0,0.7609,0.6095,0.8985,30
+ideal plus one,"ideal with noisy readings",ideal+noise,540,335,82,253,0,0.7552,0.6011,0.8961,27
+ladder,"ideal",ideal,540,365,82,283,0,0.7753,0.6306,0.9054,31
+ladder,"ideal+fine",ideal+fine,540,365,82,283,0,0.7753,0.6306,0.9054,31
+ladder,"ideal+fine+turning",ideal+fine+turning,540,189,82,107,0,0.5661,0.3400,0.7912,12
+ladder,"ideal+fine+turning+walls",ideal+fine+turning+walls,540,189,82,107,0,0.5661,0.3400,0.7912,12
+ladder,"ideal+fine+turning+walls+limits",ideal+fine+turning+walls+limits,540,201,82,119,0,0.5920,0.3743,0.8072,14
+ladder,"ideal+fine+turning+walls+limits+lag",ideal+fine+turning+walls+limits+lag,540,148,82,68,2,0.4595,0.2000,0.7333,8
+ladder,"ideal+fine+turning+walls+limits+lag+air",ideal+fine+turning+walls+limits+lag+air,540,115,82,35,2,0.3043,0.0714,0.5918,5
+ladder,"ideal+fine+turning+walls+limits+lag+air+delay",ideal+fine+turning+walls+limits+lag+air+delay,540,84,82,5,3,0.0595,0.0000,0.1923,3
+ladder,"full",full,540,82,82,0,0,0.0000,0.0000,0.0000,0
+setting,"lag 0.075 s (half)",full,540,89,82,7,0,0.0787,0.0000,0.2235,3
+setting,"lag 0.3 s (double)",full,540,77,82,0,5,0.0000,0.0000,0.0000,2
+setting,"delay 0.4 s (double)",full,540,73,82,0,9,0.0000,0.0000,0.0000,3
+setting,"half the sensor error",full,540,82,82,0,0,0.0000,0.0000,0.0000,0
+setting,"double the sensor error",full,540,60,82,0,22,0.0000,0.0000,0.0000,7
+setting,"sensor error wanders over 30 s, not 10 s",full,540,79,82,1,4,0.0127,0.0000,0.0566,2
+setting,"no cooling-fan push",full,540,100,82,20,2,0.2000,0.0000,0.5000,3
+setting,"double the cooling-fan push",full,540,73,82,4,13,0.0548,0.0000,0.2133,3
+setting,"half as much thrust again",full,540,87,82,5,0,0.0575,0.0000,0.1852,2
+setting,"bump limit 0.2 m/s (double)",full,540,102,82,20,0,0.1961,0.0000,0.4634,3

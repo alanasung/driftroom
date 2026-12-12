@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 816 446" width="816" height="446" role="img" aria-label="Share of runs that pass, by kind of program and simulator level">
+<style>
+  .bg{fill:#ffffff}.ink{fill:#191919}.soft{fill:#666666}.mark{fill:#257de0}.grid{stroke:#e4e4e4}.err{stroke:#191919}
+  text{font:13px system-ui,-apple-system,"Segoe UI",sans-serif}.title{font-size:16px;font-weight:600}.small{font-size:12px}
+  @media (prefers-color-scheme:dark){.bg{fill:#191919}.ink{fill:#efefef}.soft{fill:#9c9c9c}.mark{fill:#338ced}.grid{stroke:#383838}.err{stroke:#efefef}}
+</style>
+<rect class="bg" width="816" height="446"/>
+<text x="16.0" y="26.0" class="title ink" text-anchor="start">Programs that pass in a simple simulator stop passing as it gets more real</text>
+<text x="16.0" y="46.0" class="small soft" text-anchor="start">Percent of runs that pass (six programs of each kind, 10 starts). Each column adds one feature to the one before.</text>
+<text x="167.0" y="74.0" class="small ink" text-anchor="middle">ideal</text>
+<text x="167.0" y="88.0" class="small ink" text-anchor="middle"></text>
+<text x="241.0" y="74.0" class="small ink" text-anchor="middle">+ small</text>
+<text x="241.0" y="88.0" class="small ink" text-anchor="middle">steps</text>
+<text x="315.0" y="74.0" class="small ink" text-anchor="middle">+ turning</text>
+<text x="315.0" y="88.0" class="small ink" text-anchor="middle"></text>
+<text x="389.0" y="74.0" class="small ink" text-anchor="middle">+ walls</text>
+<text x="389.0" y="88.0" class="small ink" text-anchor="middle"></text>
+<text x="463.0" y="74.0" class="small ink" text-anchor="middle">+ fan</text>
+<text x="463.0" y="88.0" class="small ink" text-anchor="middle">limits</text>
+<text x="537.0" y="74.0" class="small ink" text-anchor="middle">+ thrust</text>
+<text x="537.0" y="88.0" class="small ink" text-anchor="middle">lag</text>
+<text x="611.0" y="74.0" class="small ink" text-anchor="middle">+ air</text>
+<text x="611.0" y="88.0" class="small ink" text-anchor="middle"></text>
+<text x="685.0" y="74.0" class="small ink" text-anchor="middle">+ delay</text>
+<text x="685.0" y="88.0" class="small ink" text-anchor="middle"></text>
+<text x="759.0" y="74.0" class="small ink" text-anchor="middle">+ noise</text>
+<text x="759.0" y="88.0" class="small ink" text-anchor="middle">= full</text>
+<text x="120.0" y="117.0" class="ink" text-anchor="end">balanced</text>
+<g><title>balanced at ideal: 60 of 60 pass</title><rect x="131" y="97" width="72" height="32" rx="3" fill="#0e3d7e"/><text x="167.0" y="117.5" text-anchor="middle" fill="#ffffff">100</text></g>
+<g><title>balanced at ideal+fine: 60 of 60 pass</title><rect x="205" y="97" width="72" height="32" rx="3" fill="#0e3d7e"/><text x="241.0" y="117.5" text-anchor="middle" fill="#ffffff">100</text></g>
+<g><title>balanced at ideal+fine+turning: 60 of 60 pass</title><rect x="279" y="97" width="72" height="32" rx="3" fill="#0e3d7e"/><text x="315.0" y="117.5" text-anchor="middle" fill="#ffffff">100</text></g>
+<g><title>balanced at ideal+fine+turning+walls: 60 of 60 pass</title><rect x="353" y="97" width="72" height="32" rx="3" fill="#0e3d7e"/><text x="389.0" y="117.5" text-anchor="middle" fill="#ffffff">100</text></g>
+<g><title>balanced at ideal+fine+turning+walls+limits: 50 of 60 pass</title><rect x="427" y="97" width="72" height="32" rx="3" fill="#1757ac"/><text x="463.0" y="117.5" text-anchor="middle" fill="#ffffff">83</text></g>
+<g><title>balanced at ideal+fine+turning+walls+limits+lag: 40 of 60 pass</title><rect x="501" y="97" width="72" height="32" rx="3" fill="#2370cd"/><text x="537.0" y="117.5" text-anchor="middle" fill="#ffffff">67</text></g>
+<g><title>balanced at ideal+fine+turning+walls+limits+lag+air: 39 of 60 pass</title><rect x="575" y="97" width="72" height="32" rx="3" fill="#2370cd"/><text x="611.0" y="117.5" text-anchor="middle" fill="#ffffff">65</text></g>
+<g><title>balanced at ideal+fine+turning+walls+limits+lag+air+delay: 33 of 60 pass</title><rect x="649" y="97" width="72" height="32" rx="3" fill="#257de0"/><text x="685.0" y="117.5" text-anchor="middle" fill="#ffffff">55</text></g>
+<g><title>balanced at full: 32 of 60 pass</title><rect x="723" y="97" width="72" height="32" rx="3" fill="#338ced"/><text x="759.0" y="117.5" text-anchor="middle" fill="#ffffff">53</text></g>
+<text x="120.0" y="151.0" class="ink" text-anchor="end">own speed</text>
+<g><title>own speed at ideal: 60 of 60 pass</title><rect x="131" y="131" width="72" height="32" rx="3" fill="#0e3d7e"/><text x="167.0" y="151.5" text-anchor="middle" fill="#ffffff">100</text></g>
+<g><title>own speed at ideal+fine: 60 of 60 pass</title><rect x="205" y="131" width="72" height="32" rx="3" fill="#0e3d7e"/><text x="241.0" y="151.5" text-anchor="middle" fill="#ffffff">100</text></g>
+<g><title>own speed at ideal+fine+turning: 60 of 60 pass</title><rect x="279" y="131" width="72" height="32" rx="3" fill="#0e3d7e"/><text x="315.0" y="151.5" text-anchor="middle" fill="#ffffff">100</text></g>
+<g><title>own speed at ideal+fine+turning+walls: 60 of 60 pass</title><rect x="353" y="131" width="72" height="32" rx="3" fill="#0e3d7e"/><text x="389.0" y="151.5" text-anchor="middle" fill="#ffffff">100</text></g>
+<g><title>own speed at ideal+fine+turning+walls+limits: 50 of 60 pass</title><rect x="427" y="131" width="72" height="32" rx="3" fill="#1757ac"/><text x="463.0" y="151.5" text-anchor="middle" fill="#ffffff">83</text></g>
+<g><title>own speed at ideal+fine+turning+walls+limits+lag: 40 of 60 pass</title><rect x="501" y="131" width="72" height="32" rx="3" fill="#2370cd"/><text x="537.0" y="151.5" text-anchor="middle" fill="#ffffff">67</text></g>
+<g><title>own speed at ideal+fine+turning+walls+limits+lag+air: 38 of 60 pass</title><rect x="575" y="131" width="72" height="32" rx="3" fill="#2370cd"/><text x="611.0" y="151.5" text-anchor="middle" fill="#ffffff">63</text></g>
+<g><title>own speed at ideal+fine+turning+walls+limits+lag+air+delay: 33 of 60 pass</title><rect x="649" y="131" width="72" height="32" rx="3" fill="#257de0"/><text x="685.0" y="151.5" text-anchor="middle" fill="#ffffff">55</text></g>
+<g><title>own speed at full: 30 of 60 pass</title><rect x="723" y="131" width="72" height="32" rx="3" fill="#338ced"/><text x="759.0" y="151.5" text-anchor="middle" fill="#ffffff">50</text></g>
+<text x="120.0" y="185.0" class="ink" text-anchor="end">on-off</text>
+<g><title>on-off at ideal: 49 of 60 pass</title><rect x="131" y="165" width="72" height="32" rx="3" fill="#1757ac"/><text x="167.0" y="185.5" text-anchor="middle" fill="#ffffff">82</text></g>
+<g><title>on-off at ideal+fine: 49 of 60 pass</title><rect x="205" y="165" width="72" height="32" rx="3" fill="#1757ac"/><text x="241.0" y="185.5" text-anchor="middle" fill="#ffffff">82</text></g>
+<g><title>on-off at ideal+fine+turning: 50 of 60 pass</title><rect x="279" y="165" width="72" height="32" rx="3" fill="#1757ac"/><text x="315.0" y="185.5" text-anchor="middle" fill="#ffffff">83</text></g>
+<g><title>on-off at ideal+fine+turning+walls: 50 of 60 pass</title><rect x="353" y="165" width="72" height="32" rx="3" fill="#1757ac"/><text x="389.0" y="185.5" text-anchor="middle" fill="#ffffff">83</text></g>
+<g><title>on-off at ideal+fine+turning+walls+limits: 50 of 60 pass</title><rect x="427" y="165" width="72" height="32" rx="3" fill="#1757ac"/><text x="463.0" y="185.5" text-anchor="middle" fill="#ffffff">83</text></g>
+<g><title>on-off at ideal+fine+turning+walls+limits+lag: 38 of 60 pass</title><rect x="501" y="165" width="72" height="32" rx="3" fill="#2370cd"/><text x="537.0" y="185.5" text-anchor="middle" fill="#ffffff">63</text></g>
+<g><title>on-off at ideal+fine+turning+walls+limits+lag+air: 38 of 60 pass</title><rect x="575" y="165" width="72" height="32" rx="3" fill="#2370cd"/><text x="611.0" y="185.5" text-anchor="middle" fill="#ffffff">63</text></g>
+<g><title>on-off at ideal+fine+turning+walls+limits+lag+air+delay: 18 of 60 pass</title><rect x="649" y="165" width="72" height="32" rx="3" fill="#6aabf1"/><text x="685.0" y="185.5" text-anchor="middle" fill="#191919">30</text></g>
+<g><title>on-off at full: 20 of 60 pass</title><rect x="723" y="165" width="72" height="32" rx="3" fill="#6aabf1"/><text x="759.0" y="185.5" text-anchor="middle" fill="#191919">33</text></g>
+<text x="120.0" y="219.0" class="ink" text-anchor="end">by the clock</text>
+<g><title>by the clock at ideal: 16 of 60 pass</title><rect x="131" y="199" width="72" height="32" rx="3" fill="#84b9f3"/><text x="167.0" y="219.5" text-anchor="middle" fill="#191919">27</text></g>
+<g><title>by the clock at ideal+fine: 16 of 60 pass</title><rect x="205" y="199" width="72" height="32" rx="3" fill="#84b9f3"/><text x="241.0" y="219.5" text-anchor="middle" fill="#191919">27</text></g>
+<g><title>by the clock at ideal+fine+turning: 9 of 60 pass</title><rect x="279" y="199" width="72" height="32" rx="3" fill="#9dc8f7"/><text x="315.0" y="219.5" text-anchor="middle" fill="#191919">15</text></g>
+<g><title>by the clock at ideal+fine+turning+walls: 9 of 60 pass</title><rect x="353" y="199" width="72" height="32" rx="3" fill="#9dc8f7"/><text x="389.0" y="219.5" text-anchor="middle" fill="#191919">15</text></g>
+<g><title>by the clock at ideal+fine+turning+walls+limits: 11 of 60 pass</title><rect x="427" y="199" width="72" height="32" rx="3" fill="#9dc8f7"/><text x="463.0" y="219.5" text-anchor="middle" fill="#191919">18</text></g>
+<g><title>by the clock at ideal+fine+turning+walls+limits+lag: 0 of 60 pass</title><rect x="501" y="199" width="72" height="32" rx="3" fill="#cce3fd"/><text x="537.0" y="219.5" text-anchor="middle" fill="#191919">0</text></g>
+<g><title>by the clock at ideal+fine+turning+walls+limits+lag+air: 0 of 60 pass</title><rect x="575" y="199" width="72" height="32" rx="3" fill="#cce3fd"/><text x="611.0" y="219.5" text-anchor="middle" fill="#191919">0</text></g>
+<g><title>by the clock at ideal+fine+turning+walls+limits+lag+air+delay: 0 of 60 pass</title><rect x="649" y="199" width="72" height="32" rx="3" fill="#cce3fd"/><text x="685.0" y="219.5" text-anchor="middle" fill="#191919">0</text></g>
+<g><title>by the clock at full: 0 of 60 pass</title><rect x="723" y="199" width="72" height="32" rx="3" fill="#cce3fd"/><text x="759.0" y="219.5" text-anchor="middle" fill="#191919">0</text></g>
+<text x="120.0" y="253.0" class="ink" text-anchor="end">spring only</text>
+<g><title>spring only at ideal: 0 of 60 pass</title><rect x="131" y="233" width="72" height="32" rx="3" fill="#cce3fd"/><text x="167.0" y="253.5" text-anchor="middle" fill="#191919">0</text></g>
+<g><title>spring only at ideal+fine: 0 of 60 pass</title><rect x="205" y="233" width="72" height="32" rx="3" fill="#cce3fd"/><text x="241.0" y="253.5" text-anchor="middle" fill="#191919">0</text></g>
+<g><title>spring only at ideal+fine+turning: 0 of 60 pass</title><rect x="279" y="233" width="72" height="32" rx="3" fill="#cce3fd"/><text x="315.0" y="253.5" text-anchor="middle" fill="#191919">0</text></g>
+<g><title>spring only at ideal+fine+turning+walls: 0 of 60 pass</title><rect x="353" y="233" width="72" height="32" rx="3" fill="#cce3fd"/><text x="389.0" y="253.5" text-anchor="middle" fill="#191919">0</text></g>
+<g><title>spring only at ideal+fine+turning+walls+limits: 0 of 60 pass</title><rect x="427" y="233" width="72" height="32" rx="3" fill="#cce3fd"/><text x="463.0" y="253.5" text-anchor="middle" fill="#191919">0</text></g>
+<g><title>spring only at ideal+fine+turning+walls+limits+lag: 0 of 60 pass</title><rect x="501" y="233" width="72" height="32" rx="3" fill="#cce3fd"/><text x="537.0" y="253.5" text-anchor="middle" fill="#191919">0</text></g>
+<g><title>spring only at ideal+fine+turning+walls+limits+lag+air: 0 of 60 pass</title><rect x="575" y="233" width="72" height="32" rx="3" fill="#cce3fd"/><text x="611.0" y="253.5" text-anchor="middle" fill="#191919">0</text></g>
+<g><title>spring only at ideal+fine+turning+walls+limits+lag+air+delay: 0 of 60 pass</title><rect x="649" y="233" width="72" height="32" rx="3" fill="#cce3fd"/><text x="685.0" y="253.5" text-anchor="middle" fill="#191919">0</text></g>
+<g><title>spring only at full: 0 of 60 pass</title><rect x="723" y="233" width="72" height="32" rx="3" fill="#cce3fd"/><text x="759.0" y="253.5" text-anchor="middle" fill="#191919">0</text></g>
+<text x="120.0" y="287.0" class="ink" text-anchor="end">no brakes</text>
+<g><title>no brakes at ideal: 0 of 60 pass</title><rect x="131" y="267" width="72" height="32" rx="3" fill="#cce3fd"/><text x="167.0" y="287.5" text-anchor="middle" fill="#191919">0</text></g>
+<g><title>no brakes at ideal+fine: 0 of 60 pass</title><rect x="205" y="267" width="72" height="32" rx="3" fill="#cce3fd"/><text x="241.0" y="287.5" text-anchor="middle" fill="#191919">0</text></g>
+<g><title>no brakes at ideal+fine+turning: 0 of 60 pass</title><rect x="279" y="267" width="72" height="32" rx="3" fill="#cce3fd"/><text x="315.0" y="287.5" text-anchor="middle" fill="#191919">0</text></g>
+<g><title>no brakes at ideal+fine+turning+walls: 0 of 60 pass</title><rect x="353" y="267" width="72" height="32" rx="3" fill="#cce3fd"/><text x="389.0" y="287.5" text-anchor="middle" fill="#191919">0</text></g>
+<g><title>no brakes at ideal+fine+turning+walls+limits: 0 of 60 pass</title><rect x="427" y="267" width="72" height="32" rx="3" fill="#cce3fd"/><text x="463.0" y="287.5" text-anchor="middle" fill="#191919">0</text></g>
+<g><title>no brakes at ideal+fine+turning+walls+limits+lag: 0 of 60 pass</title><rect x="501" y="267" width="72" height="32" rx="3" fill="#cce3fd"/><text x="537.0" y="287.5" text-anchor="middle" fill="#191919">0</text></g>
+<g><title>no brakes at ideal+fine+turning+walls+limits+lag+air: 0 of 60 pass</title><rect x="575" y="267" width="72" height="32" rx="3" fill="#cce3fd"/><text x="611.0" y="287.5" text-anchor="middle" fill="#191919">0</text></g>
+<g><title>no brakes at ideal+fine+turning+walls+limits+lag+air+delay: 0 of 60 pass</title><rect x="649" y="267" width="72" height="32" rx="3" fill="#cce3fd"/><text x="685.0" y="287.5" text-anchor="middle" fill="#191919">0</text></g>
+<g><title>no brakes at full: 0 of 60 pass</title><rect x="723" y="267" width="72" height="32" rx="3" fill="#cce3fd"/><text x="759.0" y="287.5" text-anchor="middle" fill="#191919">0</text></g>
+<text x="120.0" y="321.0" class="ink" text-anchor="end">wrong frame</text>
+<g><title>wrong frame at ideal: 60 of 60 pass</title><rect x="131" y="301" width="72" height="32" rx="3" fill="#0e3d7e"/><text x="167.0" y="321.5" text-anchor="middle" fill="#ffffff">100</text></g>
+<g><title>wrong frame at ideal+fine: 60 of 60 pass</title><rect x="205" y="301" width="72" height="32" rx="3" fill="#0e3d7e"/><text x="241.0" y="321.5" text-anchor="middle" fill="#ffffff">100</text></g>
+<g><title>wrong frame at ideal+fine+turning: 0 of 60 pass</title><rect x="279" y="301" width="72" height="32" rx="3" fill="#cce3fd"/><text x="315.0" y="321.5" text-anchor="middle" fill="#191919">0</text></g>
+<g><title>wrong frame at ideal+fine+turning+walls: 0 of 60 pass</title><rect x="353" y="301" width="72" height="32" rx="3" fill="#cce3fd"/><text x="389.0" y="321.5" text-anchor="middle" fill="#191919">0</text></g>
+<g><title>wrong frame at ideal+fine+turning+walls+limits: 0 of 60 pass</title><rect x="427" y="301" width="72" height="32" rx="3" fill="#cce3fd"/><text x="463.0" y="321.5" text-anchor="middle" fill="#191919">0</text></g>
+<g><title>wrong frame at ideal+fine+turning+walls+limits+lag: 0 of 60 pass</title><rect x="501" y="301" width="72" height="32" rx="3" fill="#cce3fd"/><text x="537.0" y="321.5" text-anchor="middle" fill="#191919">0</text></g>
+<g><title>wrong frame at ideal+fine+turning+walls+limits+lag+air: 0 of 60 pass</title><rect x="575" y="301" width="72" height="32" rx="3" fill="#cce3fd"/><text x="611.0" y="321.5" text-anchor="middle" fill="#191919">0</text></g>
+<g><title>wrong frame at ideal+fine+turning+walls+limits+lag+air+delay: 0 of 60 pass</title><rect x="649" y="301" width="72" height="32" rx="3" fill="#cce3fd"/><text x="685.0" y="321.5" text-anchor="middle" fill="#191919">0</text></g>
+<g><title>wrong frame at full: 0 of 60 pass</title><rect x="723" y="301" width="72" height="32" rx="3" fill="#cce3fd"/><text x="759.0" y="321.5" text-anchor="middle" fill="#191919">0</text></g>
+<text x="120.0" y="355.0" class="ink" text-anchor="end">degrees gain</text>
+<g><title>degrees gain at ideal: 60 of 60 pass</title><rect x="131" y="335" width="72" height="32" rx="3" fill="#0e3d7e"/><text x="167.0" y="355.5" text-anchor="middle" fill="#ffffff">100</text></g>
+<g><title>degrees gain at ideal+fine: 60 of 60 pass</title><rect x="205" y="335" width="72" height="32" rx="3" fill="#0e3d7e"/><text x="241.0" y="355.5" text-anchor="middle" fill="#ffffff">100</text></g>
+<g><title>degrees gain at ideal+fine+turning: 10 of 60 pass</title><rect x="279" y="335" width="72" height="32" rx="3" fill="#9dc8f7"/><text x="315.0" y="355.5" text-anchor="middle" fill="#191919">17</text></g>
+<g><title>degrees gain at ideal+fine+turning+walls: 10 of 60 pass</title><rect x="353" y="335" width="72" height="32" rx="3" fill="#9dc8f7"/><text x="389.0" y="355.5" text-anchor="middle" fill="#191919">17</text></g>
+<g><title>degrees gain at ideal+fine+turning+walls+limits: 40 of 60 pass</title><rect x="427" y="335" width="72" height="32" rx="3" fill="#2370cd"/><text x="463.0" y="355.5" text-anchor="middle" fill="#ffffff">67</text></g>
+<g><title>degrees gain at ideal+fine+turning+walls+limits+lag: 30 of 60 pass</title><rect x="501" y="335" width="72" height="32" rx="3" fill="#338ced"/><text x="537.0" y="355.5" text-anchor="middle" fill="#ffffff">50</text></g>
+<g><title>degrees gain at ideal+fine+turning+walls+limits+lag+air: 0 of 60 pass</title><rect x="575" y="335" width="72" height="32" rx="3" fill="#cce3fd"/><text x="611.0" y="355.5" text-anchor="middle" fill="#191919">0</text></g>
+<g><title>degrees gain at ideal+fine+turning+walls+limits+lag+air+delay: 0 of 60 pass</title><rect x="649" y="335" width="72" height="32" rx="3" fill="#cce3fd"/><text x="685.0" y="355.5" text-anchor="middle" fill="#191919">0</text></g>
+<g><title>degrees gain at full: 0 of 60 pass</title><rect x="723" y="335" width="72" height="32" rx="3" fill="#cce3fd"/><text x="759.0" y="355.5" text-anchor="middle" fill="#191919">0</text></g>
+<text x="120.0" y="389.0" class="ink" text-anchor="end">degrees limit</text>
+<g><title>degrees limit at ideal: 60 of 60 pass</title><rect x="131" y="369" width="72" height="32" rx="3" fill="#0e3d7e"/><text x="167.0" y="389.5" text-anchor="middle" fill="#ffffff">100</text></g>
+<g><title>degrees limit at ideal+fine: 60 of 60 pass</title><rect x="205" y="369" width="72" height="32" rx="3" fill="#0e3d7e"/><text x="241.0" y="389.5" text-anchor="middle" fill="#ffffff">100</text></g>
+<g><title>degrees limit at ideal+fine+turning: 0 of 60 pass</title><rect x="279" y="369" width="72" height="32" rx="3" fill="#cce3fd"/><text x="315.0" y="389.5" text-anchor="middle" fill="#191919">0</text></g>
+<g><title>degrees limit at ideal+fine+turning+walls: 0 of 60 pass</title><rect x="353" y="369" width="72" height="32" rx="3" fill="#cce3fd"/><text x="389.0" y="389.5" text-anchor="middle" fill="#191919">0</text></g>
+<g><title>degrees limit at ideal+fine+turning+walls+limits: 0 of 60 pass</title><rect x="427" y="369" width="72" height="32" rx="3" fill="#cce3fd"/><text x="463.0" y="389.5" text-anchor="middle" fill="#191919">0</text></g>
+<g><title>degrees limit at ideal+fine+turning+walls+limits+lag: 0 of 60 pass</title><rect x="501" y="369" width="72" height="32" rx="3" fill="#cce3fd"/><text x="537.0" y="389.5" text-anchor="middle" fill="#191919">0</text></g>
+<g><title>degrees limit at ideal+fine+turning+walls+limits+lag+air: 0 of 60 pass</title><rect x="575" y="369" width="72" height="32" rx="3" fill="#cce3fd"/><text x="611.0" y="389.5" text-anchor="middle" fill="#191919">0</text></g>
+<g><title>degrees limit at ideal+fine+turning+walls+limits+lag+air+delay: 0 of 60 pass</title><rect x="649" y="369" width="72" height="32" rx="3" fill="#cce3fd"/><text x="685.0" y="389.5" text-anchor="middle" fill="#191919">0</text></g>
+<g><title>degrees limit at full: 0 of 60 pass</title><rect x="723" y="369" width="72" height="32" rx="3" fill="#cce3fd"/><text x="759.0" y="389.5" text-anchor="middle" fill="#191919">0</text></g>
+<text x="16.0" y="430.0" class="small soft" text-anchor="start">The top four kinds are sound or at least reasonable designs. The other five contain a planted mistake.</text>
+</svg>
