@@ -106,7 +106,8 @@ int diagnose(const evidence *e, const world *w, finding out[MAX_FINDINGS])
     int leg = w->leg < N_GOALS ? w->leg : 0;
     if (n == 0 && e->arrived && e->best_aim[leg] < w->p.tol_cos)
         FOUND("never_faced", acos(fmax(-1, e->best_aim[leg])) * 180 / M_PI);
-    if (n == 0 && e->limited > 0.5 * e->ticks) FOUND("full_power", (double)e->limited / e->ticks);
+    /* Also offered as a second cause after a bump, where "brake sooner" alone would mislead. */
+    if ((n == 0 || w->result == HARD_BUMP) && tried && e->limited > 0.3 * e->ticks) FOUND("full_power", (double)e->limited / e->ticks);
     if (n == 0 && e->arrived && e->idle_after_arrival > 0.5 * e->after_arrival)
         FOUND("drifted_off", e->last_distance);
     if (n == 0 && !e->arrived) FOUND("never_arrived", e->closest[0]);
