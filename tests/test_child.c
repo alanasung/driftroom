@@ -17,7 +17,11 @@ static int bad_child(const char *mode)
     if (!strcmp(mode, "spin")) for (volatile int i = 0;; i++) { }
     if (!strcmp(mode, "quiet")) return 7;
     if (!strcmp(mode, "longline")) for (;;) if (write(1, "xxxxxxxxxxxxxxxx", 16) < 0) return 0;
-    if (!strcmp(mode, "hog")) for (;;) { char *p = malloc(4 << 20); if (p) memset(p, 1, 4 << 20); usleep(2000); }
+    if (!strcmp(mode, "hog")) for (;;) {
+        volatile char *p = malloc(4 << 20); /* volatile, or the compiler drops the writes */
+        for (int i = 0; p && i < 4 << 20; i += 512) p[i] = (char)i;
+        usleep(2000);
+    }
     if (!strcmp(mode, "chatter")) {
         for (int i = 0; i < 20000; i++) fputs("blah blah blah blah blah blah blah\n", stderr);
         puts("done");
