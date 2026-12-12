@@ -51,7 +51,8 @@ spend it on rotation and not on the integrator.
 
 How to read the first row: take the full simulator, use one large time step instead of many small accurate ones, and run all
 programs from all starts. "Share" is how often a pass there is wrong. Intervals come from resampling whole programs, since ten starts of one
-program are not ten independent programs. The programs, starts, levels and measures were fixed in
+program are not ten independent programs. In 234 of the 17,820 runs, all at levels without fan limits, a broken program ran away until its
+command was no longer a valid number; those count as not passing. The programs, starts, levels and measures were fixed in
 [study/PLAN.md](study/PLAN.md) before any study run.
 
 ### By kind of program
@@ -252,7 +253,7 @@ The views behind it (`common_mistakes`, `recovery`, `stuck`) are in [host/schema
 
 A log recorded on arm64 replays bit for bit in an x86-64 build (run under Rosetta on the same Mac). Built with fused multiply-adds
 allowed, the same log fails on its first step. `make replay-committed` repeats the check on your machine with [results/example.drlog](results/example.drlog).
-The Linux workflow is written but has not been run, because this repository has not been pushed.
+In CI the tests pass and the same log replays on Linux (x86-64, gcc) and macOS (arm64, clang).
 
 ## Checking the physics
 
@@ -302,7 +303,7 @@ A real fan delivers more in total when more nozzles are open, and this model doe
 
 ## Running it
 
-Needs a C compiler, JDK 21, `make`, SQLite with its headers, and the `sqlite3` tool. Built and run on macOS (arm64).
+Needs a C compiler, JDK 21, `make`, SQLite with its headers, and the `sqlite3` tool. Built and run on macOS (arm64) and, in CI, on Linux (x86-64).
 
 ```sh
 make test        # everything, about two minutes
