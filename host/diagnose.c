@@ -53,20 +53,22 @@ void evidence_add(evidence *e, const world *w, const reading *seen, const double
     fit_add(&e->turn, turn, aim_error(seen, world_aim(w)), seen->spin);
 
     double distance = norm(to_goal), speed = norm(seen->vel);
-    if (e->ticks == 0) for (int i = 0; i < N_GOALS; i++) e->closest[i] = 1e9;
+    if (e->ticks == 0) for (int i = 0; i < N_GOALS; i++) { e->closest[i] = 1e9; e->best_aim[i] = -1; }
     double truly = norm(sub(goal, w->s.p));
     if (truly < e->closest[w->leg]) {
         e->closest[w->leg] = truly;
         e->pass_speed = norm(w->s.v);
     }
     e->pushed += norm(push);
+    e->best_aim[w->leg] = fmax(e->best_aim[w->leg], dot(rotate(w->s.q, v3(1, 0, 0)), world_aim(w)));
     if (distance < 0.6 && speed > 0.05) {
         e->near_moving++;
         e->near_braking += dot(push, vb) < -0.02 * speed;
     }
     if (distance < 0.15) e->arrived = 1;
     if (e->arrived) { e->after_arrival++; e->idle_after_arrival += norm(push) < 0.005; }
-    e->huge_turn += norm(turn) > 0.8; /* ten times what the fans can do */
+    e->strong_turn += norm(turn) > 0.15; /* twice what the fans can do */
+    e->huge_turn += norm(turn) > 0.8;    /* ten times */
     e->max_spin = fmax(e->max_spin, norm(seen->spin));
     e->last_distance = distance;
     e->ticks++;
@@ -82,8 +84,8 @@ int diagnose(const evidence *e, const world *w, finding out[MAX_FINDINGS])
     double in_robot = fit_solve(&e->push_robot, &a, &b), in_room = fit_solve(&e->push_room, &ra, &rb);
     if (in_room > 0.6 && in_room > in_robot + 0.2 && ra > 0) FOUND("wrong_frame", in_room);
 
-    if (e->huge_turn > 0.2 * e->ticks) {
-        FOUND("turn_too_strong", (double)e->huge_turn / e->ticks);
+    if (e->strong_turn > 0.5 * e->ticks || e->huge_turn > 0.2 * e->ticks) {
+        FOUND("turn_too_strong", (double)e->strong_turn / e->ticks);
     } else {
         double fits = fit_solve(&e->turn, &a, &b);
         if (fits > 0.5 && a > 0 && e->max_spin > 0.3 && damping(a, b, w->p.inertia[2]) < 0.15)
@@ -101,10 +103,13 @@ int diagnose(const evidence *e, const world *w, finding out[MAX_FINDINGS])
     }
     if (w->result == HARD_BUMP) FOUND("hit_wall", w->hardest_bump);
     if (w->result == BLEW_UP) FOUND("blew_up", 0);
+    int leg = w->leg < N_GOALS ? w->leg : 0;
+    if (n == 0 && e->arrived && e->best_aim[leg] < w->p.tol_cos)
+        FOUND("never_faced", acos(fmax(-1, e->best_aim[leg])) * 180 / M_PI);
     if (n == 0 && e->limited > 0.5 * e->ticks) FOUND("full_power", (double)e->limited / e->ticks);
     if (n == 0 && e->arrived && e->idle_after_arrival > 0.5 * e->after_arrival)
         FOUND("drifted_off", e->last_distance);
     if (n == 0 && !e->arrived) FOUND("never_arrived", e->closest[0]);
-    if (n == 0) FOUND("never_settled", e->closest[w->leg < N_GOALS ? w->leg : 0]);
+    if (n == 0) FOUND("never_settled", e->closest[leg]);
     return n;
 }

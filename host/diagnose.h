@@ -10,8 +10,8 @@ typedef struct { double ee, er, rr, ce, cr, cc; int n; } fit;
 typedef struct {
     fit push_robot, push_room; /* ticks with the robot turned by 30 degrees or more */
     fit push_all, turn;
-    int ticks, limited, huge_turn, near_moving, near_braking, idle_after_arrival, after_arrival;
-    double closest[N_GOALS], pass_speed, pushed, max_spin, last_distance;
+    int ticks, limited, strong_turn, huge_turn, near_moving, near_braking, idle_after_arrival, after_arrival;
+    double closest[N_GOALS], best_aim[N_GOALS], pass_speed, pushed, max_spin, last_distance;
     int arrived;
 } evidence;
 

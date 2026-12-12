@@ -30,3 +30,17 @@ verdicts are compared with the defaults.
 
 **Diagnosis.** On failed `full` runs, the first cause reported is compared with the mistake that was
 planted. The rules were written before the study and are not adjusted afterwards.
+
+---
+
+## Added after the study
+
+**Diagnosis rules.** As first written they named the planted mistake in 188 of 300 failed runs
+(`results/diagnosis_first_rules.csv`, commit 5616e57). Both misses were degrees mistakes. Two rules
+were changed: `turn_too_strong` now also counts a turn command above twice the fans' limit for half
+the flight, and `never_faced` is new. Scoring them on the runs that prompted the change would prove
+nothing, so `check_grid.csv` has two new settings of each kind, flown from starts 201 to 205. That grid was
+committed before it was run.
+
+**Runaways.** Without fan limits some unstable programs run away until they ask for more than a million
+newtons, which the referee refuses. These 234 runs count as not passing. The plan had not foreseen them.

@@ -13,7 +13,7 @@ HDRS    := $(wildcard core/*.h host/*.h)
 JAVA    := $(wildcard sdk/driftroom/*.java runner/driftroom/runner/*.java)
 SEEDS   := 10
 
-.PHONY: all test study study-quick report demo validate sanitize replay-committed clean
+.PHONY: all test study study-quick diagnosis-check report demo validate sanitize replay-committed clean
 
 all: build/driftroom
 
@@ -61,19 +61,28 @@ EXPORT = SELECT seat AS program, level, replace(settings, ',', ';') AS settings,
          printf('%.1f', seconds) AS seconds FROM run WHERE class = 'study' ORDER BY seat, level, settings, seed
 
 study: build/driftroom validate
-	java -cp build/java study/Jobs.java build/study $(SEEDS) build/java
+	java -cp build/java study/Jobs.java build/study $(SEEDS) build/java study/grid.csv 101
 	$(call RUN2,build/study/jobs.tsv,build/study.db)
 	sqlite3 -header -csv build/study.db "$(EXPORT)" | tr -d '\r"' > results/study_runs.csv
-	$(MAKE) report demo
+	$(MAKE) diagnosis-check report demo
 
 # One start per program, and only the levels: checks the machinery, not the conclusions.
 study-quick: build/driftroom
-	java -cp build/java study/Jobs.java build/quick 1 build/java
+	java -cp build/java study/Jobs.java build/quick 1 build/java study/grid.csv 101
 	awk -F'\t' '$$5 == "" && ($$4 == "full" || $$4 == "ideal")' build/quick/jobs.tsv > build/quick/short.tsv
 	rm -f build/quick.db
 	$(call RUN2,build/quick/short.tsv,build/quick.db)
 	sqlite3 -column build/quick.db "SELECT level, verdict, COUNT(*) FROM run GROUP BY 1, 2"
 	test "$$(sqlite3 build/quick.db 'SELECT COUNT(*) FROM run WHERE replays = 1')" = 108
+
+# Score the diagnosis rules on programs and starts that were not used to write them.
+diagnosis-check: build/driftroom
+	java -cp build/java study/Jobs.java build/check 5 build/java study/check_grid.csv 201
+	awk -F'\t' '$$5 == "" && $$4 == "full"' build/check/jobs.tsv > build/check/short.tsv
+	rm -f build/check.db
+	$(call RUN2,build/check/short.tsv,build/check.db)
+	sqlite3 -header -csv build/check.db "SELECT seat AS program, verdict, reason, COUNT(*) AS runs FROM run \
+	    GROUP BY 1, 2, 3 ORDER BY 1, 4 DESC" | tr -d '\r"' > results/diagnosis_check.csv
 
 report:
 	java study/Report.java

@@ -9,7 +9,6 @@ import javax.tools.ToolProvider;
 
 /** Builds every program in grid.csv and lists the runs of the study as a job file. */
 public final class Jobs {
-    static final int FIRST_SEED = 101;
     static final String[] FEATURES = {"fine", "turning", "walls", "limits", "lag", "air", "delay", "noise"};
     /** Assumed parameters, halved and doubled where that makes sense. */
     static final String[] SETTINGS = {
@@ -23,8 +22,10 @@ public final class Jobs {
         Path out = Path.of(args[0]);
         int seeds = Integer.parseInt(args[1]);
         String sdk = args[2];
+        Path grid = Path.of(args[3]);
+        int first = Integer.parseInt(args[4]);
         JavaCompiler javac = ToolProvider.getSystemJavaCompiler();
-        List<String> rows = Files.readAllLines(Path.of("study/grid.csv"));
+        List<String> rows = Files.readAllLines(grid);
         List<String[]> programs = new ArrayList<>();
         for (String row : rows.subList(1, rows.size())) {
             String[] c = row.split(",", 4);
@@ -56,7 +57,7 @@ public final class Jobs {
 
         List<String> jobs = new ArrayList<>();
         for (String[] p : programs) {
-            for (int s = FIRST_SEED; s < FIRST_SEED + seeds; s++) {
+            for (int s = first; s < first + seeds; s++) {
                 for (String level : levels) jobs.add(String.join("\t", p[0], p[1], p[2], level, "", Integer.toString(s)));
                 for (String set : SETTINGS) jobs.add(String.join("\t", p[0], p[1], p[2], "full", set, Integer.toString(s)));
             }

@@ -1,0 +1,19 @@
+family,template,variant,constants
+balanced,Balanced,1,PUSH=0.17 BRAKE=1.8
+balanced,Balanced,2,PUSH=9 BRAKE=13
+own speed,OwnSpeed,1,PUSH=0.17 BRAKE=1.8
+own speed,OwnSpeed,2,PUSH=9 BRAKE=13
+on-off,OnOff,1,FORCE=0.15 BAND=0.05
+on-off,OnOff,2,FORCE=0.3 BAND=0.03
+by the clock,ByTheClock,1,FORCE=0.07 MASS=9.58
+by the clock,ByTheClock,2,FORCE=0.15 MASS=9.58
+spring only,SpringOnly,1,PUSH=0.2
+spring only,SpringOnly,2,PUSH=4
+no brakes,NoBrakes,1,FORCE=0.1 CRUISE=0.05
+no brakes,NoBrakes,2,FORCE=0.4 CRUISE=0.12
+wrong frame,WrongFrame,1,PUSH=0.2 BRAKE=1.95
+wrong frame,WrongFrame,2,PUSH=1.5 BRAKE=5.3
+degrees gain,DegreesGain,1,TURN=0.005 SPIN_TOO=false
+degrees gain,DegreesGain,2,TURN=0.03 SPIN_TOO=true
+degrees limit,DegreesLimit,1,CLOSE=8 STEADY=0.09
+degrees limit,DegreesLimit,2,CLOSE=12 STEADY=0.2
