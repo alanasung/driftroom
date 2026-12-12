@@ -188,7 +188,8 @@ NOT YET: held 0 of 2 points in 15.4 seconds.
 
 <!-- messages:end -->
 
-A crash, an endless loop or a NaN is certain, so those messages are definite. Flight mistakes are inferred from the
+A crash, an endless loop or a NaN is certain, so those messages are definite. (For an endless loop, the line shown is whichever one
+was running when it was stopped, so it can differ between runs.) Flight mistakes are inferred from the
 commands. For example, `wrong_frame` is found by fitting the push commands twice, once
 against the distance and speed in the room's directions and once in the robot's, and seeing which fits.
 
