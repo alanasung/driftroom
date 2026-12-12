@@ -6,17 +6,21 @@ cd "$(dirname "$0")/.."
 root=$PWD
 copy=$root/build/mutants
 failed=0 count=0
+only=${1:-} # an optional word limits the run to mutants whose name contains it
 mutant() { # name, file, sed expression, command that must fail
+    case "$1" in *"$only"*) ;; *) return ;; esac
     rm -rf "$copy"; mkdir -p "$copy"
     cp -R core host sdk runner tests examples Makefile "$copy"
     cd "$copy" || exit 2
     sed -i.bak "$3" "$2"
+    sed -i.bak 's/ -Werror$//' Makefile # a broken version may leave a variable unused
     count=$((count + 1))
     if cmp -s "$2" "$2.bak"; then echo "  FAIL $1: the change did not apply"; failed=$((failed + 1))
     elif ! make -s build/driftroom build/validate build/test_core build/test_child >build.log 2>&1; then
         echo "  FAIL $1: did not build"; tail -3 build.log; failed=$((failed + 1))
     elif (eval "$4") >out.log 2>&1; then echo "  FAIL $1: survived"; failed=$((failed + 1))
     else echo "  caught  $1"; fi
+    pkill -KILL -f "$copy/build/test_child bad" # the version that leaks processes leaves one behind
     cd "$root" || exit 2
 }
 V='build/validate v.csv l.csv' C='build/test_core' P='tests/test_programs.sh' L='tests/test_cli.sh' H='build/test_child'
