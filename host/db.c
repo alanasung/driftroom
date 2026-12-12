@@ -27,7 +27,12 @@ sqlite3 *db_open(const char *path)
     if (!db) { fprintf(stderr, "driftroom: out of memory\n"); exit(2); }
     must(db, rc);
     sqlite3_busy_timeout(db, 20000); /* several referees may share one class file */
-    run_sql(db, "PRAGMA journal_mode = WAL; PRAGMA synchronous = NORMAL; PRAGMA foreign_keys = ON;");
+    run_sql(db, "PRAGMA synchronous = NORMAL; PRAGMA foreign_keys = ON;");
+    /* Switching a new file to WAL ignores the busy timeout, so two referees that start together
+     * can collide here. Try again instead of giving up. */
+    for (int i = 0; (rc = sqlite3_exec(db, "PRAGMA journal_mode = WAL", NULL, NULL, NULL)) == SQLITE_BUSY && i < 500; i++)
+        sqlite3_sleep(20);
+    must(db, rc);
     db_begin(db);
     run_sql(db, SCHEMA);
     sqlite3_stmt *s;

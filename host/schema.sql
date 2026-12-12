@@ -56,8 +56,10 @@ WITH first_seen AS (
     FROM first_seen s
 )
 SELECT t.class, t.code, COUNT(*) AS seats, COUNT(t.pass_id) AS later_passed,
-       AVG((SELECT COUNT(*) FROM run r WHERE r.class = t.class AND r.seat = t.seat
-            AND r.id > t.run_id AND r.id <= t.pass_id)) AS mean_runs_to_pass
+       -- Seats that never passed give NULL, which AVG leaves out.
+       AVG(CASE WHEN t.pass_id IS NOT NULL THEN
+           (SELECT COUNT(*) FROM run r WHERE r.class = t.class AND r.seat = t.seat
+            AND r.id > t.run_id AND r.id <= t.pass_id) END) AS mean_runs_to_pass
 FROM then_passed t GROUP BY t.class, t.code;
 
 -- Seats whose last three runs all failed for the same reason: who to visit first.
