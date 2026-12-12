@@ -1,0 +1,29 @@
+name: ci
+
+on: [push, pull_request, workflow_dispatch]
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        # The golden hash in tests/test_core.c must hold on both: x86-64 with gcc, arm64 with clang.
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: SQLite headers
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libsqlite3-dev sqlite3
+      - run: make test
+      - name: Replay a flight recorded on another machine
+        run: make replay-committed
+      - name: Committed tables and figures match the committed runs
+        run: make report && git diff --exit-code -- README.md results/
+      - name: A small study, from scratch
+        run: make study-quick

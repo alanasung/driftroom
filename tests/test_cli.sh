@@ -29,6 +29,32 @@ check "unknown settings are refused" "! $D run $E --set warp=9 2>/dev/null"
 $D run $E --level ideal --log $work/e.log >/dev/null
 check "levels change the flight" "! cmp -s $work/a.log $work/e.log"
 
+# The referee must not trust the student's process. A stand-in for java misbehaves on purpose.
+mkdir -p $work/bin
+cat >$work/bin/java <<'FAKE'
+#!/bin/sh
+case "$*" in *runner.Compile*) exit 0 ;; esac
+z=0000000000000000
+echo R
+read line
+case "$(cat "$(dirname "$0")/mode")" in
+    nan) echo "C $z 7ff8000000000000 $z $z $z $z" ;;
+    huge) echo "C $z 7e37e43c8800759c $z $z $z $z" ;;
+    short) echo "C $z $z" ;;
+    letters) echo "C $z $z $z $z $z zzzzzzzzzzzzzzzz" ;;
+    chat) echo "hello" ;;
+    quit) exit 0 ;;
+esac
+read line
+FAKE
+chmod +x $work/bin/java
+for case in nan:bad_number huge:bad_number short:broke_protocol letters:broke_protocol chat:broke_protocol quit:stopped_early; do
+    echo "${case%:*}" >$work/bin/mode
+    PATH="$PWD/$work/bin:$PATH" $D run $E --class fake --seat "${case%:*}" --db $work/fake.db >/dev/null
+    check "referee on its own catches ${case%:*}" \
+        "[ \"\$(sqlite3 $work/fake.db \"SELECT verdict || ' ' || reason FROM run WHERE seat = '${case%:*}'\")\" = 'error ${case#*:}' ]"
+done
+
 # Twelve referees open the same new file at once.
 for i in $(seq 12); do $D run tests/programs/Misspelled.java --class many --seat $i --db $work/many.db >/dev/null 2>$work/err.$i & done; wait
 check "simultaneous runs are all stored" "[ \"\$(sqlite3 $work/many.db 'SELECT COUNT(*) FROM run')\" = 12 ]"
